@@ -13,6 +13,7 @@ with sync_playwright() as p:
 
     # who gets in
     x = phone(); [(x.goto(SITE + q), x.wait_for_timeout(200), ok('a stranger is stopped at ' + q, x.title() == 'Private page')) for q in ('/create', '/create/', '/create/names?card=christmas', '/create/people', '/create.html')]
+    for q, who in ((0, 'Mia'), (1, '嫲嫲')): x.goto('about:blank'); x.goto(SITE + '/create/'); x.screenshot(path=OUT + '/door.png'); fits(x, 'the notice'); x.tap(f'#try a >> nth={q}'); x.wait_for_url('**/chinese-new-year/#for-*'); x.wait_for_timeout(500); ok('a stranger can play a sample card, ' + who, x.text_content('#name') == who and x.is_visible('#tap'))
     for q in ('/create/names.js', '/create/cards.js', '/%63reate/names.js', '//create/pick.js', '/api/me', '/api/people'): ok('and gets no file from ' + q, x.request.get(SITE + q).status == 403)
     x.goto('about:blank'); x.goto(SITE + '/create#key.' + 'b' * 26); x.wait_for_timeout(500); ok('a wrong key does not open it', 'does not work' in x.inner_text('h1'))
     o = phone(); o.goto(SITE + '/create#key.' + OWNER); o.wait_for_selector('#cards a'); o.wait_for_selector('#t-who:not([hidden])'); ok("the owner's link opens it and leaves the address bar", o.url == SITE + '/create/'); o.wait_for_timeout(400); o.screenshot(path=OUT + '/pick.png', full_page=True); fits(o, 'the card picker')

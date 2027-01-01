@@ -14,6 +14,9 @@ img{width:112px;height:112px;border-radius:26px;margin-bottom:12px}
 h1{margin:0;font-size:28px;line-height:1.2}
 p{margin:0;max-width:24em;text-wrap:balance}
 #zh{margin-top:14px}
+#try{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+#try a{display:grid;place-content:center;min-height:52px;padding:0 26px;border-radius:26px;background:#c9382a;color:#fff;font-weight:700;text-decoration:none}
+#try a:focus-visible{outline:3px solid #fff3dd;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -21,6 +24,8 @@ p{margin:0;max-width:24em;text-wrap:balance}
 <h1 id="t">This page is private</h1>
 <p id="en">Please open it with the private link you were given.</p>
 <p id="zh" lang="zh-Hant-HK">呢頁係私人頁面，請用你收到嘅私人連結打開。</p>
+<!-- the sample is an ordinary card, for anybody who comes here from the games library without a private link -->
+<div id="try"><a href="/chinese-new-year/#for-8Qbjba0ATTM2ri">Play a sample card</a><a href="/chinese-new-year/#for-BVM4w1ztKlKBRIBTpsWSio" lang="zh-Hant-HK">試玩一張賀卡</a></div>
 <script type="module" src="/door/door.js"></script>
 </body>
 </html>

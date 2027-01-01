@@ -18,7 +18,7 @@ A card always shows both names. Without a receiver and a sender it does not star
 Links without a card's name, `/#for-...`, were made before there was more than one card. They open the Christmas card (`public/_redirects`).
 
 ## Who can make cards
-Each person has a private link, `/create#key.<key>`. Opening it once lets that browser in for 400 days. Removing the person shuts it at once; the cards they have sent keep working. Anybody else sees "This page is private". The check is made by the server (`src/worker.js`) for the page and for every file of it.
+Each person has a private link, `/create#key.<key>`. Opening it once lets that browser in for 400 days. Removing the person shuts it at once; the cards they have sent keep working. Anybody else sees "This page is private", with a sample card to play. The games library (repository `j-games-library`) shows everybody a card that leads here. The check is made by the server (`src/worker.js`) for the page and for every file of it.
 
 The owner's key is not in this repository, only its SHA-256, as `OWNER` in `wrangler.jsonc`. For a new key, make 26 random characters (a-z, 0-9) and put their SHA-256 there; the old link stops working.
 
