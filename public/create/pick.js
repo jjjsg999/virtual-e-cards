@@ -4,8 +4,8 @@ import { enter } from '/door/enter.js';
 
 const $ = id => document.getElementById(id), lang = language();
 const T = {
-  en: { pick: 'Choose a card', soon: 'Coming soon', who: 'Who can make cards', go: 'Choose' },
-  zh: { pick: '揀一張賀卡', soon: '即將推出', who: '邊個可以整卡', go: '揀呢張' },
+  en: { pick: 'Make a card', soon: 'Coming soon', who: 'Who can make cards', go: 'Choose' },
+  zh: { pick: '製作一張賀卡', soon: '即將推出', who: '邊個可以整卡', go: '揀呢張' },
 }[lang];
 pageIn(lang);
 for (const k of ['pick', 'soon', 'who']) $('t-' + k).textContent = T[k];

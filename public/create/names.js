@@ -19,7 +19,7 @@ const T = {
     send: (from, occasion, url) => `${from} has sent you a ${occasion} card.\n${url}`,
   },
   zh: {
-    title: name => `整張${name}賀卡`, back: '揀過另一張賀卡', lang: '賀卡語言', to: '送畀邊個？', each: '每行寫一個名，每人有自己嘅賀卡同連結。',
+    title: name => `製作${name}賀卡`, back: '揀過另一張賀卡', lang: '賀卡語言', to: '送畀邊個？', each: '每行寫一個名，每人有自己嘅賀卡同連結。',
     from: '邊個送？', msg: '想講嘅說話（可以唔填）', out: '送出賀卡', clear: '全部清除',
     exTo: '嫲嫲\n阿Ken叔叔\n李家各位', exFrom: '你個名', someone: '佢個名', me: '你個名',
     need: { both: '填好送畀邊個同邊個送，連結就會喺度出現。', to: '填好送畀邊個，連結就會喺度出現。', from: '填好邊個送，連結就會喺度出現。' },

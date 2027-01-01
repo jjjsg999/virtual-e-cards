@@ -27,6 +27,11 @@ fieldset{border:0;margin:0;padding:0}
 .seg label:has(:checked){background:var(--ivory);color:#0b2730;border-color:var(--ivory)}
 .seg label:has(:focus-visible){outline:3px solid var(--ivory);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* a pen beside the title: this is where cards are made, not read */
+.making{display:flex;align-items:center;gap:12px}
+.pen{flex:none;width:1.25em;height:1.25em;fill:none;stroke:#fffaf0;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.pen circle{fill:var(--red);stroke:none}
+.pen path:last-child{fill:#fffaf0;stroke:var(--red);stroke-width:2}
 /* the way back, and quiet links */
 .back,.quiet{display:inline-flex;align-items:center;min-height:44px;color:var(--ivory);font-weight:700;font-size:18px;text-decoration:none}
 .back::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin:0 10px 0 4px}
