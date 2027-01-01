@@ -9,7 +9,7 @@ Live: https://virtual-e-cards.jjjsg999.workers.dev
 |---|---|---|
 | `/christmas/#for-...` | receivers, anybody with the link | One card, read-only. It has no way to the creation page. |
 | `/create/` | people with a private link | Step 1: choose a card. Step 2, `/create/names?card=...`: names, message, language, then WhatsApp, Share or Copy for each person. |
-| `/create/people` | the owner | Add a person, send them their private link, remove them. |
+| `/create/people` | the owner | Add a person, send them their private link, correct a name, remove them. The name on this list is filled in as the sender, and can be changed on each card. |
 
 A card always shows both names. Without a receiver and a sender it does not start, and the page asks for the full link.
 
@@ -20,13 +20,13 @@ Each person has a private link, `/create#key.<key>`. Opening it once lets that b
 
 The owner's key is not in this repository, only its SHA-256, as `OWNER` in `wrangler.jsonc`. For a new key, make 26 random characters (a-z, 0-9) and put their SHA-256 there; the old link stops working.
 
-What is stored: the names and keys on the owner's list, in Cloudflare. The names on cards are not stored and never reach the server: they are in the link itself, after the `#`. Anybody who has a card's link can read the names in it.
+What is stored: the names and keys on the owner's list, and the owner's own name, in Cloudflare. The names on cards are not stored and never reach the server: they are in the link itself, after the `#`. Anybody who has a card's link can read the names in it.
 
 ## Add a card
 Each card is a folder of its own, so a new one cannot break a card that has been sent. The next ones planned are in `public/create/cards.js` and already stand under "Coming soon".
 1. Make `public/<id>/`, with the `id` from `cards.js`. Copying `public/christmas/` is a good start:
    - `index.html` and its scripts: the card. Use `readCard()` from `/shared/link.js` for the names, and do not start unless `card.ok`. Give it its own title and link preview (`og:` lines).
-   - `words.js`: exports `TXT` with `en` and `zh`, each with `hello`, `msg`, `sign(from)` and `send(to, from, url)`. The creation page uses these.
+   - `words.js`: exports `TXT` with `en` and `zh`, each with `hello`, `msg`, `sign(from)` and `occasion`. The creation page uses these. `occasion` goes into the WhatsApp message: ……送份[新年]賀卡畀你。
    - `scene.webp`, 1000 x 625, with room for words on the left: the picture on the creation page.
    - `share.jpg`, 1200 x 630: the picture in WhatsApp's link preview.
 2. In `public/create/cards.js`, add `ready: true` to its line. A card that is not in the list yet also needs a line, and while it is not ready a picture `public/create/soon/<id>.svg`.

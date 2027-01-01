@@ -10,7 +10,7 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 let card=readCard(),L=TXT[card.lang];
 
 /* ---------- sound: every instrument is made here, no audio files ---------- */
-const BPM=96,BEAT=60/BPM,FLY=calm?BEAT*2:BEAT*8,SR=44100,VOL=.86;
+const BPM=96,BEAT=60/BPM,FLY=calm?BEAT*2:BEAT*8,SR=44100,VOL=.6;
 let ac=null,out,wetIn,padIn,muted=false,song=null,bufs=new Map();
 const hz=m=>440*pow(2,(m-69)/12);
 function partials(f,secs,list,knock=0){

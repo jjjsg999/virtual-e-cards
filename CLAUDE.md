@@ -7,6 +7,7 @@ Read `README.md` first.
 - Each card is a folder of its own. Work on one card must not change another that has been sent.
 - The creation page is for selected people only. Everything that belongs to it goes under `public/create/`, which `src/worker.js` guards. Never put `/create` among the exceptions in `run_worker_first`.
 - A receiver's page is read-only and never links to or mentions the creation page.
+- Never use "surprise" or 驚喜 in messages, link previews or cards: receivers took it for a scam. The WhatsApp message is ……送份[occasion]賀卡畀你。, the same for every card (`public/create/names.js`).
 - Every card shows both names, the receiver's and the sender's.
 - The Christmas tree stands still; the owner asked for that.
 - Sizes of words are measured from the letters on the page and fitted again when the lettering arrives or the screen changes (`place()` in `show.js`). Never size words from a guess: on iPhones the lettering can arrive after the first tap.

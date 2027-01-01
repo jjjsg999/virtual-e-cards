@@ -12,10 +12,12 @@ const newKey = () => { const abc = 'abcdefghijklmnopqrstuvwxyz0123456789'; let k
 
 // The people who may make cards. Each has a key of their own, so one can be removed without touching the others.
 export class People extends DurableObject {
-  constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; this.sql.exec('CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE)'); }
+  constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; this.sql.exec('CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE)'); this.sql.exec('CREATE TABLE IF NOT EXISTS owner (id INTEGER PRIMARY KEY CHECK (id = 1), name TEXT NOT NULL)'); }
   list() { return this.sql.exec('SELECT id, name, key FROM people ORDER BY id').toArray(); }
-  has(key) { return this.sql.exec('SELECT id FROM people WHERE key = ?', key).toArray().length > 0; }
+  who(key) { return this.sql.exec('SELECT name FROM people WHERE key = ?', key).toArray()[0]?.name ?? null; }
+  owner() { return this.sql.exec('SELECT name FROM owner').toArray()[0]?.name ?? ''; }
   add(name) { if (this.list().length >= MOST) return false; this.sql.exec('INSERT INTO people (name, key) VALUES (?, ?)', name, newKey()); return true; }
+  rename(id, name) { if (id) this.sql.exec('UPDATE people SET name = ? WHERE id = ?', name, id); else this.sql.exec('INSERT INTO owner (id, name) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name', name); } // 0 is the owner
   remove(id) { this.sql.exec('DELETE FROM people WHERE id = ?', id); }
 }
 const people = env => env.PEOPLE.get(env.PEOPLE.idFromName('people'));
@@ -24,7 +26,7 @@ const people = env => env.PEOPLE.get(env.PEOPLE.idFromName('people'));
 async function whose(key, env) {
   if (!KEY.test(key || '')) return null;
   if (await hash(key) === env.OWNER) return 'owner';
-  return await people(env).has(key) ? 'maker' : null;
+  return await people(env).who(key) === null ? null : 'maker';
 }
 
 async function api(req, env, path, url) {
@@ -38,14 +40,17 @@ async function api(req, env, path, url) {
     return say({ who }, 200, { 'Set-Cookie': `maker=${key}; Path=/; Max-Age=${YEAR}; HttpOnly; SameSite=Lax${url.protocol === 'https:' ? '; Secure' : ''}` });
   }
   const who = await whose(cookie(req), env);
-  if (path === '/api/me' && req.method === 'GET') return who ? say({ who }) : say({ error: 'key' }, 403);
+  if (path === '/api/me' && req.method === 'GET') return who ? say({ who, name: await (who === 'owner' ? people(env).owner() : people(env).who(cookie(req))) || '' }) : say({ error: 'key' }, 403); // the name is filled in as the sender
   if (path === '/api/people') {
     if (who !== 'owner') return say({ error: 'owner' }, 403);
     const list = people(env);
-    if (m?.do === 'add') { const name = [...String(m.name || '').replace(/\s+/g, ' ').trim()].slice(0, NAME).join(''); if (!name) return say({ error: 'name' }, 400); if (!await list.add(name)) return say({ error: 'full' }, 400); }
+    if (m?.do === 'add' || m?.do === 'rename') {
+      const name = [...String(m.name || '').replace(/\s+/g, ' ').trim()].slice(0, NAME).join(''); if (!name) return say({ error: 'name' }, 400);
+      if (m.do === 'rename') await list.rename(Number(m.id) || 0, name); else if (!await list.add(name)) return say({ error: 'full' }, 400);
+    }
     else if (m?.do === 'remove') await list.remove(Number(m.id) || 0);
     else if (m) return say({ error: 'message' }, 400);
-    return say({ people: await list.list() });
+    return say({ owner: await list.owner(), people: await list.list() });
   }
   return say({ error: 'none' }, 404);
 }

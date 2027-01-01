@@ -17,7 +17,7 @@ main p{margin:0;max-width:34em}
 #add button{min-height:52px;padding:0 24px;border:0;border-radius:26px;background:var(--red);font-weight:700;cursor:pointer}
 #list{list-style:none;margin:0;padding:0}
 #list li{padding:18px 0;border-top:1.5px solid #2b5861}
-#list strong{display:block;font-size:21px;margin-bottom:10px;overflow-wrap:anywhere}
+#list input{margin-bottom:10px;font-size:20px;font-weight:700}
 #says{color:var(--dim)}
 </style>
 </head>
@@ -25,7 +25,8 @@ main p{margin:0;max-width:34em}
 <main>
   <div><a class="back" id="t-back" href="/create/">Back to the cards</a>
   <h1 id="t-title">Who can make cards</h1></div>
-  <p id="t-about">Each person gets a private link that opens the creation page on their phone. It stops working when you remove them.</p>
+  <p id="t-about">Each person gets a private link that opens the creation page on their phone. It stops working when you remove them. Their name here is filled in as the sender, and they can change it on any card.</p>
+  <div><label for="you" id="t-you">Your own name</label><input id="you" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
   <form id="add" autocomplete="off">
     <div><label for="name" id="t-name">Add a person</label><input id="name" maxlength="40" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
     <button id="t-add">Add</button>
