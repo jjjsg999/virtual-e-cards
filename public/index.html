@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A New Year surprise for you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tap the star, sound on.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05141b">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="新年驚喜 · A New Year surprise for you">
+<meta property="og:description" content="掂一掂粒星，記得開聲！ Tap the star, sound on.">
+<meta property="og:image" content="https://virtual-e-cards.jjjsg999.workers.dev/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="words.js">
+<style>
+@font-face{font-family:Oleo;font-weight:900;font-display:swap;src:url(fonts/oleo-script.woff2) format("woff2")}
+@font-face{font-family:Oleo;font-weight:900;font-display:swap;src:url(fonts/oleo-script-ext.woff2) format("woff2");unicode-range:U+127-129,U+132-135,U+137-138,U+13F-144,U+154,U+156-159,U+237,U+2C7}
+@font-face{font-family:Alegreya;font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:Alegreya;font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2")}
+:root{--night:#05141b;--ivory:#fff3dd;--red:#c9382a;
+--body:Alegreya,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;
+--show:Oleo,"Serif HK","Songti TC","PingFang HK",serif;
+--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--ivory);font:17px/1.45 var(--body);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+[hidden]{display:none!important}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+background:linear-gradient(#05131c,#0b3340 48%,#2d6a70 72%,#d9ae97 82%,#86b0b3 83%,#2f6570)}
+#safe{position:absolute;visibility:hidden;padding:var(--st) var(--sr) var(--sb) var(--sl)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lit{opacity:0;transition:opacity 1.6s}
+#fx{z-index:2}
+#star{position:absolute;left:0;top:0;width:0;height:0;z-index:3;will-change:transform;pointer-events:none}
+#star i{position:absolute;left:-130px;top:-130px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(closest-side,#fff6e2cc,#ffd9ac66 18%,#ff8f6a2b 42%,#ff8f6a00 76%)}
+#star b{position:absolute;left:-170px;top:-170px;width:340px;height:340px;opacity:0;
+background:linear-gradient(90deg,#fff0,#fff4dccc 50%,#fff0) 50% 50%/100% 2px no-repeat,linear-gradient(#fff0,#fff4dccc 50%,#fff0) 50% 50%/2px 44% no-repeat}
+#star svg{position:absolute;left:-34px;top:-34px;width:68px;height:68px;overflow:visible}
+#tap{position:absolute;z-index:5;width:200px;height:152px;margin:-70px 0 0 -100px;border:0;background:none;padding:122px 0 0;line-height:1.2;
+font-size:19px;font-weight:700;text-shadow:0 1px 10px #05141b,0 0 3px #05141b}
+#tap::before{content:"";position:absolute;left:50%;top:70px;width:92px;height:92px;margin:-46px;border-radius:50%;border:2px solid var(--ivory);animation:call 2.2s ease-out infinite}
+@keyframes call{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+/* --k shrinks all the words together when a small screen or a long message needs it */
+#words{--k:1;position:absolute;z-index:4;text-align:center;pointer-events:none;text-shadow:0 1px 14px #05141bcc}
+#words p,#intro{margin:0 auto;max-width:25em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+#intro{position:absolute;z-index:4;text-align:center;pointer-events:none;font-size:clamp(23px,6.4vmin,34px);line-height:1.25;font-weight:700;text-shadow:0 1px 14px #05141bcc;transition:opacity .9s}
+#hello,#sign{font-family:var(--show);font-weight:900;font-synthesis:none;line-height:1.15}
+#hello{font-size:calc(var(--k)*clamp(25px,6.6vmin,40px))}
+#big{position:relative;margin:.04em 0 .1em}
+#big h1,#big div{margin:0;font-family:var(--show);font-weight:900;font-synthesis:none;line-height:1.12;color:#fffaf0;text-shadow:0 0 16px #ffb98a99,0 0 44px #e5563a80}
+#big span{display:block;width:max-content;margin:0 auto;white-space:pre}
+#year{position:absolute;inset:0;display:grid;place-items:center}
+#msg{font-size:max(16px,calc(var(--k)*clamp(17px,4.6vmin,22px)));line-height:1.35}
+#sign{margin-top:.3em!important;font-size:max(20px,calc(var(--k)*clamp(22px,6vmin,32px)))}
+.off{opacity:0}
+#hello,#big h1,#big div,#msg,#sign{transition:opacity 1s}
+#bar{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:0 max(16px,calc(var(--sr) + 8px)) max(16px,calc(var(--sb) + 6px)) max(16px,calc(var(--sl) + 8px));display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none}
+#bar>*{pointer-events:auto}
+#bar button{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff3dd66;background:#082530d9;padding:0;display:grid;place-items:center}
+#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#make{min-height:48px;border-radius:24px;padding:0 20px;display:grid;place-items:center;background:var(--red);color:inherit;font-weight:700;text-decoration:none}
+#mute[aria-pressed=true] .on,#mute[aria-pressed=false] .no{display:none}
+#hint{position:absolute;z-index:4;margin:0;text-align:center;font-weight:700;padding:0 16px;pointer-events:none;color:#08242d;text-shadow:0 0 10px #fff6e6,0 0 4px #fff6e6;text-wrap:balance;transition:opacity 1s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="safe"></div>
+  <canvas id="bg"></canvas>
+  <canvas id="lit"></canvas>
+  <canvas id="fx"></canvas>
+  <div id="star" aria-hidden="true"><i></i><b></b><svg viewBox="-50 -50 100 100"></svg></div>
+  <p id="intro"></p>
+  <section id="words" aria-live="polite">
+    <p id="hello" class="off"></p>
+    <div id="big"><div id="year" class="off" aria-hidden="true"></div><h1 id="name" class="off"></h1></div>
+    <p id="msg" class="off"></p>
+    <p id="sign" class="off"></p>
+  </section>
+  <button id="tap" type="button" hidden></button>
+  <p id="hint" class="off"></p>
+  <nav id="bar">
+    <button id="mute" type="button" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <a id="make" href="create" hidden>Make one with names</a>
+    <button id="again" type="button" aria-label="Play again" hidden><svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4"/></svg></button>
+  </nav>
+</main>
+<link rel="stylesheet" href="fonts/serif-hk.css">
+<script type="module" src="show.js"></script>
+</body>
+</html>

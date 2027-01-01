@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the project name in Cloudflare.
+  "name": "virtual-e-cards",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "send_metrics": false,
+  // Plain files only, so visits don't use the daily request allowance.
+  "assets": { "directory": "./public" }
+}
