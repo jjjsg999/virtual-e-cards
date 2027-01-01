@@ -221,7 +221,7 @@ function flatPainter(){const g=fx.getContext('2d'),S=new Map();
  return()=>{g.setTransform(D*Q,0,0,D*Q,0,0);g.clearRect(0,0,W,H);g.lineCap='round';
   for(let i=0,e=n*F;i<e;i+=F){const k=A[i+8],x=A[i],y=A[i+1],s=A[i+2],o=min(1,A[i+7]);
    if(k===LEAF){if((i/F)%2)continue;const c=cos(A[i+3])*s*.42,d=sin(A[i+3])*s*.42;g.globalAlpha=o;g.strokeStyle=`rgb(${A[i+4]*255|0},${A[i+5]*255|0},${A[i+6]*255|0})`;g.lineWidth=s*.2;g.beginPath();g.moveTo(x-c,y-d);g.lineTo(x+c,y+d);g.stroke()}
-   else if(k===BALL||k===SNOW){g.globalAlpha=o;g.fillStyle=`rgb(${A[i+4]*255|0},${A[i+5]*255|0},${A[i+6]*255|0})`;g.beginPath();g.arc(x,y,s*(k===BALL?.48:.36),0,TAU);g.fill();if(k===BALL){g.fillStyle='#fff8';g.beginPath();g.arc(x-s*.14,y-s*.18,s*.1,0,TAU);g.fill()}}
+   else if(k===BALL||k===SNOW){const q=k===BALL?mix(.3,1.1,cos(A[i+3]))*255:255;g.globalAlpha=o;g.fillStyle=`rgb(${A[i+4]*q|0},${A[i+5]*q|0},${A[i+6]*q|0})`;g.beginPath();g.arc(x,y,s*(k===BALL?.48:.36),0,TAU);g.fill();if(k===BALL){g.fillStyle=`rgba(255,255,255,${.5*cos(A[i+3])})`;g.beginPath();g.arc(x-s*.14,y-s*.18,s*.1,0,TAU);g.fill()}}
    else{g.globalCompositeOperation='lighter';g.globalAlpha=o;g.drawImage(spot(A[i+4],A[i+5],A[i+6]),x-s/2,y-s/2,s,s);g.globalCompositeOperation='source-over'}}g.globalAlpha=1}}
 let painter,lost=false;try{painter=glPainter()}catch{painter=null}const flat=!painter;if(flat)painter=flatPainter();
 
