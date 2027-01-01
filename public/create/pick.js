@@ -10,7 +10,7 @@ const T = {
 pageIn(lang);
 for (const k of ['pick', 'soon', 'who']) $('t-' + k).textContent = T[k];
 document.title = T.pick;
-$('cards').append(...CARDS.filter(c => c.ready).map(c => el('li', {}, el('a', { href: '/create/names?card=' + c.id }, el('img', { src: picture(c), alt: '' }), el('strong', { textContent: c.name[lang] }), el('span', { textContent: T.go })))));
+$('cards').append(...CARDS.filter(c => c.ready).map(c => el('li', {}, el('a', { href: '/create/names?card=' + c.id }, el('img', { src: picture(c), alt: '' }), el('strong', { textContent: c.name[lang] }, ...(c.kind ? [el('em', { textContent: c.kind[lang] })] : [])), el('span', { textContent: T.go })))));
 const soon = CARDS.filter(c => !c.ready);
 $('soon').append(...soon.map(c => el('li', {}, el('img', { src: picture(c), alt: '' }), c.name[lang])));
 $('soon').parentNode.hidden = !soon.length;

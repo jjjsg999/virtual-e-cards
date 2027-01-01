@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-game="wool">
+<head>
+<meta charset="utf-8">
+<title>A Chinese New Year card for you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Wake the sheep, sound on.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3c1130">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="農曆新年賀卡 · A Chinese New Year card for you">
+<meta property="og:description" content="撳醒隻羊，記得開聲！ Wake the sheep, sound on.">
+<meta property="og:image" content="https://virtual-e-cards.jjjsg999.workers.dev/chinese-new-year-wool/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/chinese-new-year/sheep.svg">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/card-brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/chinese-new-year/sheep-asleep.svg" as="image">
+<link rel="preload" href="/chinese-new-year/sheep.svg" as="image">
+<link rel="preload" href="/chinese-new-year/lantern.svg" as="image">
+<link rel="preload" href="/chinese-new-year/blossom.svg" as="image">
+<link rel="preload" href="/chinese-new-year/sheep-shorn.svg" as="image">
+<link rel="preload" href="/chinese-new-year/sheep-jumper.svg" as="image">
+<link rel="modulepreload" href="/chinese-new-year/games.js">
+<link rel="modulepreload" href="/chinese-new-year/words.js">
+<link rel="modulepreload" href="/chinese-new-year/music.js">
+<link rel="modulepreload" href="/shared/link.js">
+<link rel="stylesheet" href="/chinese-new-year/card.css">
+</head>
+<body>
+<main id="stage">
+  <div id="safe"></div>
+  <canvas id="sky0"></canvas>
+  <canvas id="sky1" class="day"></canvas>
+  <div id="sun"></div>
+  <div id="behind" aria-hidden="true"></div>
+  <canvas id="land0"></canvas>
+  <canvas id="land1" class="day"></canvas>
+  <div id="things" aria-hidden="true"></div>
+  <canvas id="fx"></canvas>
+  <div id="before"><p id="intro"></p><p id="cue"></p></div>
+  <section id="words" aria-live="polite">
+    <p id="hello" class="off"></p>
+    <div id="big"><svg id="wool" aria-hidden="true"></svg><h1 id="name" class="off"></h1></div>
+    <p id="msg" class="off"></p>
+    <p id="sign" class="off"></p>
+  </section>
+  <button id="tap" type="button" hidden></button>
+  <div id="glow" hidden></div>
+  <p id="say" class="off" role="status"></p>
+  <p id="hint" class="off"></p>
+  <nav id="bar">
+    <button id="mute" type="button" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="again" type="button" aria-label="Play again" hidden><svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4"/></svg></button>
+  </nav>
+</main>
+<link rel="stylesheet" href="/fonts/serif-hk.css">
+<script type="module" src="/chinese-new-year/show.js"></script>
+</body>
+</html>

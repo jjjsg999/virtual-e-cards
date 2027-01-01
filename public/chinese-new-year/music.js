@@ -98,7 +98,14 @@ function bar(i, t) { // the band grows: hammered strings first, then the flute, 
   play('drum', 0, t, .42); play('drum', 0, t + 2 * BEAT, .24); if (k % 4 === 3) { play('drum', 0, t + 3 * BEAT, .24); play('drum', 0, t + 3.5 * BEAT, .32); }
   if (k === 0 || k === 14) { play('gong', 0, t, .3, .2); play('clash', 0, t, .2, -.2); } else if (k % 4 === 0) play('clash', 0, t, .1, -.2);
 }
+// Under a game: only drum and woodblock, until the tune comes in on their beat
+let pulse = null;
+export const beatOn = () => { open(); if (ac) pulse = { i: 0, next: ac.currentTime + .1 }; };
+function tick() {
+  while (pulse && ac && ac.state === 'running' && pulse.next < ac.currentTime + .25) { const { i, next: t } = pulse; pulse.next += BEAT; pulse.i++; if (t < ac.currentTime - .1) continue; play('drum', 0, t, i % 2 ? .2 : .36); play('block', 0, t + BEAT / 2, .16, .4); if (i % 4 === 3) play('block', 0, t + BEAT * .75, .14, .4); play('low', i % 4 < 2 ? 43 : 50, t, .34); }
+}
 function conduct() {
+  tick();
   if (!ac || !song || ac.state !== 'running') return;
   while (song.next < ac.currentTime - .2) song.next += BEAT * 4; // after the phone was locked, don't rush to catch up
   while (song.next < ac.currentTime + .4) { bar(song.i++, song.next); song.next += BEAT * 4; }
@@ -121,14 +128,12 @@ const BAA = [67, 71, 62]; // the left sheep, the right one and the one in front
 // The sunrise takes `beats` beats; the tune comes in with it
 export function start(beats) {
   open(); if (!ac) return;
-  const t = ac.currentTime + .06; song = { i: 0, next: t + beats * BEAT, t0: t, seen: [] };
+  const t = pulse ? max(ac.currentTime + .03, pulse.next) : ac.currentTime + .06; pulse = null; song = { i: 0, next: t + beats * BEAT, t0: t, seen: [] };
   play('baa', BAA[2], t, .5); play('jingle', 0, t + .05, .3);
-  if (beats > 4) { play('baa', BAA[1], t + 2 * BEAT, .36, .4); play('baa', BAA[0], t + 4 * BEAT, .36, -.4); }
-  if (beats > 4) [55, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81, 86].forEach((m, i) => play('yang', m, t + (1 + i * .38) * BEAT, .16 + .02 * i, i * .1 - .6));
-  for (let b = 2; b < beats - 1; b += b < beats - 3 ? 1 : .5) play('drum', 0, t + b * BEAT, .14 + .03 * b);
+  for (let b = 1; b < beats - 1; b += .5) play('drum', 0, t + b * BEAT, .14 + .05 * b);
   notes(PICKUP).forEach(([b, , m]) => play('yang', m, t + (beats - 1 + b) * BEAT, .45, -.15));
 }
-export function stop() { if (!ac) return; const old = ac, v = vol; ac = null; song = null; try { v.gain.linearRampToValueAtTime(0, old.currentTime + .12); setTimeout(() => old.close(), 200); } catch {} }
+export function stop() { if (!ac) return; const old = ac, v = vol; ac = null; song = pulse = null; try { v.gain.linearRampToValueAtTime(0, old.currentTime + .12); setTimeout(() => old.close(), 200); } catch {} }
 export const mute = on => { muted = on; if (ac) vol.gain.setTargetAtTime(on ? 0 : VOL, ac.currentTime, .04); };
 export const sleep = on => { if (ac) on ? ac.suspend() : ac.resume(); };
 export const now = () => ac ? ac.currentTime : 0;
@@ -150,3 +155,15 @@ export function firework(after, loud, pan) { // the whistle now, the burst after
   if (!ac) return; const t = ac.currentTime; play('whoosh', 0, t, .32 * loud, pan); play('boom', 0, t + after, .46 * loud, pan);
   [79, 81, 86].forEach((m, i) => play('yang', m, t + after + i * .07, .22 * loud, pan)); play('crackers', 0, t + after + .2, .13 * loud, pan);
 }
+// For the games
+const at = (s = 0) => ac.currentTime + s;
+export const growl = (s, v = .7) => { if (ac) { play('baa', 36, at(s), v); play('gong', 0, at(s), .3); play('drum', 0, at(s), .5); } };
+export const lamp = () => { if (ac) { [74, 79, 83, 86].forEach((m, i) => play('bell', m, at(i * .05), .26, -.4)); } };
+export const bang = () => { if (ac) { play('crackers', 0, at(), .55, .3); play('clash', 0, at(), .2, .3); } };
+export const yelp = n => { if (ac) { play('baa', 40 + n * 3, at(.06), .5); play('drum', 0, at(), .6); play('clash', 0, at(), .16); } };
+export const free = () => { if (ac) { play('gong', 0, at(), .34); [67, 71, 74, 79, 83, 86].forEach((m, i) => play('yang', m, at(.05 + i * .05), .34)); } };
+export const munch = () => { if (ac) { play('puff', 0, at(), .6); play('baa', 45, at(.08), .45); play('puff', 0, at(.3), .5); } };
+export const snip = n => { if (ac) { play('block', 0, at(), .2); play('puff', 0, at(), .4); } };
+export const puffIn = n => { if (ac) play('yang', FIVE[min(9, floor(n / 2.4))], at(), .26, (n % 5 - 2) * .2); };
+export const shiver = () => { if (ac) for (let i = 0; i < 9; i++) play('block', 0, at(.1 + i * .085), .2 + .1 * (i % 2)); };
+export const dressed = () => { if (ac) { play('baa', 62, at(.05), .5); play('jingle', 0, at(), .45); [67, 74, 79, 86].forEach((m, i) => play('bell', m, at(i * .05), .26)); } };

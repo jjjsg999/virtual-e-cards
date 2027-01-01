@@ -5,6 +5,8 @@ export const TXT = {
     occasion: 'Chinese New Year', // for the WhatsApp message: "... has sent you a Chinese New Year card."
     intro: (to, from) => `${to}, ${from} sent you a Chinese New Year card`,
     tap: 'Wake the sheep',
+    nian: ['The Nian has your name!', 'Tap the glowing sheep'],
+    wool: ['Stroke the wool off', 'with your finger'],
     hello: 'Happy Year of the Sheep',
     msg: 'Wishing you good health, happiness and good fortune all year long.',
     sign: from => `From ${from}`,
@@ -16,6 +18,8 @@ export const TXT = {
     occasion: '農曆新年', // ……送份農曆新年賀卡畀你。
     intro: (to, from) => `${to}，${from}送份\u200b農曆新年賀卡畀你`,
     tap: '撳醒隻羊',
+    nian: ['年獸咬住咗你個名！', '撳發光嘅羊，趕走佢'],
+    wool: ['用手指', '掃走隻羊啲羊毛'],
     hello: '三羊開泰',
     msg: '祝你羊年喜氣洋洋，身體健康，事事順利。',
     sign: from => `${from} 敬賀`,

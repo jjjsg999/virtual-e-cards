@@ -61,7 +61,8 @@ function draw() {
   const d = read(), t = T[d.lang], words = TXT[d.lang];
   pageIn(d.lang);
   for (const k of ['back', 'lang', 'to', 'each', 'from', 'msg', 'out']) $('t-' + k).textContent = t[k];
-  document.title = $('t-title').textContent = t.title(card.name[d.lang]); $('clear').textContent = t.clear;
+  const title = t.title(card.name[d.lang]), kind = card.kind?.[d.lang];
+  document.title = kind ? `${title}${d.lang === 'zh' ? '：' : ': '}${kind}` : title; $('t-title').replaceChildren(title, ...(kind ? [el('em', { textContent: kind })] : [])); $('clear').textContent = t.clear;
   $('to').placeholder = t.exTo; $('from').placeholder = t.exFrom; $('msg').placeholder = words.msg;
   $('p-hello').textContent = words.hello; $('p-msg').textContent = (d.msg || words.msg).replace(/[，。、！？；：]/g, '$&\u200b');
   $('p-to').replaceChildren(el('span', { textContent: d.to[0] || t.someone })); $('p-to').classList.toggle('empty', !d.to.length);

@@ -8,7 +8,7 @@
   "send_metrics": false,
   // Every address goes through the guard in src/worker.js, except the ones listed here with "!": the cards, which everybody may see.
   // They don't use the daily request allowance. A new card works without a line here, but add one to save the allowance. Never list /create.
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/*", "!/", "!/christmas/*", "!/chinese-new-year/*", "!/shared/*", "!/fonts/*", "!/icon-180.png", "!/icon-512.png"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/*", "!/", "!/christmas/*", "!/chinese-new-year/*", "!/chinese-new-year-wool/*", "!/shared/*", "!/fonts/*", "!/icon-180.png", "!/icon-512.png"] },
   "durable_objects": { "bindings": [{ "name": "PEOPLE", "class_name": "People" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["People"] }],
   // The SHA-256 of the owner's key. The key itself is never written down here: this repository is public.
