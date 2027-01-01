@@ -1,7 +1,6 @@
 // The card itself: the scene, the music and what happens when it is touched.
-import { YEAR, TXT, readCard } from './words.js';
-
-const INVITE=false; // true shows a "Make one with names" button to the receiver at the end
+import { YEAR, TXT } from './words.js';
+import { readCard } from '/shared/link.js';
 const $=i=>document.getElementById(i), TAU=Math.PI*2, {sin,cos,min,max,abs,pow,exp,round,floor,hypot,random}=Math;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, mix=(a,b,t)=>a+(b-a)*t, smooth=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
@@ -179,6 +178,7 @@ function paint(cv,lit){
  g.beginPath();g.moveTo(cx-tw*.8,by-TH*.2);g.lineTo(cx-tw*.2,by-TH*.2);g.lineTo(cx-tw*.3,by+TH*.014);g.lineTo(cx-tw*1.5,by+TH*.012);g.quadraticCurveTo(cx-tw,by-TH*.02,cx-tw*.8,by-TH*.2);g.fillStyle=lit?'#8a5740':'#2c444a';g.fill()}
 
 /* ---------- the tree: real boughs in 3D, built once ---------- */
+const FACE=.3; /* the side of the tree that faces us: it stands still */
 const cone=y=>.4*pow(max(0,1-y),.86)+.012,needles=[],bulbs=[],balls=[];
 {const R=seeded(4),T=19;
  /* each needle: start xyz, end xyz, tone, kind (0 green, 1 snowy, 2 dark heart of the tree) */
@@ -190,7 +190,8 @@ const cone=y=>.4*pow(max(0,1-y),.86)+.012,needles=[],bulbs=[],balls=[];
  const C=['#ffb13d','#ff3524','#ffe6b0','#19d3b4','#ff7420','#ff5a8c'].map(rgb);let a=.4,y=.075,i=0;
  while(y<.955){const r=cone(y+.035)*.97;bulbs.push({a,y,r,c:C[i++%6],p:R()*TAU,f:0});const d=min(.55,.064/max(r,.03));a+=d;y+=d*.0205}
  const B=['#c9281f','#f4e6cf','#0f8f80','#d98a3d','#e2677a'].map(rgb);
- [.15,.2,.25,.31,.35,.41,.46,.52,.58,.64,.71,.78].forEach((y,i)=>balls.push({i,a:i*2.4+.5,y:y-.03,r:cone(y)*.93,c:B[i%5],s:.036-.008*y,k:0,v:0,sw:0,w:0,x:0,sy:0,z:0}))}
+ const across=[.2,.64,.42,.84,.14,.56,.78,.33,.68,.22,.56,.4];
+ [.15,.19,.26,.28,.35,.39,.46,.5,.59,.62,.71,.8].forEach((y,i)=>balls.push({i,a:FACE+Math.PI*across[i],y:y-.03,r:cone(y)*.93,c:B[i%5],s:.036-.008*y,k:0,v:0,sw:0,w:0,x:0,sy:0,z:0}))}
 
 /* ---------- drawing sparks: WebGL, with a plain canvas as the fallback ---------- */
 const CAP=17000,F=9,A=new Float32Array(CAP*F);let n=0;
@@ -226,7 +227,7 @@ function flatPainter(){const g=fx.getContext('2d'),S=new Map();
 let painter,lost=false;try{painter=glPainter()}catch{painter=null}const flat=!painter;if(flat)painter=flatPainter();
 
 /* ---------- things that move ---------- */
-let phase='idle',T=0,ft=0,yaw=.3,spin=.16,level=-.2,glow=0,starX=0,starY=0,beat=0,mood=0;
+let phase='idle',T=0,ft=0,level=-.2,glow=0,starX=0,starY=0,beat=0,mood=0;
 const sparks=[],rockets=[],waves=[],dots=[],plan=[];
 const IV=rgb('#fff0d6'),CO=rgb('#ff7a5c'),GO=rgb('#ffc98a'),JA=rgb('#6fe0c8'),RO=rgb('#ff9fb0'),RD=rgb('#ff4a36'),PAL=[IV,CO,GO,JA,RO,RD];
 const flakes=[...Array(calm?40:130)].map(()=>({x:random(),y:random(),z:.3+random()*.7,p:random()*TAU}));
@@ -267,15 +268,14 @@ function arrive(){phase='lit';level=2;$('lit').style.opacity=1;starEl.children[1
  if(!calm){firework(W*(wide?.52:.14),H*.3,.35);later(.5,()=>firework(W*.88,H*.36,.35))}
  write(yearEl,[starX,starY]);later(1.25,()=>show('year',1));
  later(BEAT*3.4,()=>{show('year',0);write(nameEl);later(1.25,()=>{show('name',1);show('hello',1)});later(2.4,()=>show('msg',1));later(3.3,()=>show('sign',1));
-  later(4.6,()=>{$('make').hidden=!INVITE;$('again').hidden=false;show('hint',1)});later(16,()=>show('hint',0));let k=0;const more=()=>{if(calm||k++>14)return;firework(W*(random()<.5?mix(.06,.2,random()):mix(.8,.94,random())),by-H*mix(.3,.46,random()),.22);later(7+random()*6,more)};later(7,more)})}
+  later(4.6,()=>{$('again').hidden=false;show('hint',1)});later(16,()=>show('hint',0));let k=0;const more=()=>{if(calm||k++>14)return;firework(W*(random()<.5?mix(.06,.2,random()):mix(.8,.94,random())),by-H*mix(.3,.46,random()),.22);later(7+random()*6,more)};later(7,more)})}
 function reset(){stopSong();phase='idle';ft=0;level=-.2;glow=0;plan.length=sparks.length=rockets.length=waves.length=dots.length=0;
  document.documentElement.lang=card.lang==='zh'?'zh-Hant-HK':'en';
- written=null;$('intro').textContent=breaks(card.ok?L.intro(card.to,card.from):L.lost);$('tap').textContent=L.tap;$('hello').textContent=L.hello;$('msg').textContent=breaks(card.msg||L.msg);$('sign').textContent=L.sign(card.from);$('hint').textContent=breaks(L.hint);$('make').textContent=L.make;
- for(const i of['hello','year','name','msg','sign','hint'])show(i,0);show('intro',1);$('tap').hidden=!card.ok;$('again').hidden=$('make').hidden=true;$('lit').style.opacity=0;starEl.children[1].style.opacity=0;place()}
+ written=null;$('intro').textContent=breaks(card.ok?L.intro(card.to,card.from):L.lost);$('tap').textContent=L.tap;$('hello').textContent=L.hello;$('msg').textContent=breaks(card.msg||L.msg);$('sign').textContent=L.sign(card.from);$('hint').textContent=breaks(L.hint);
+ for(const i of['hello','year','name','msg','sign','hint'])show(i,0);show('intro',1);$('tap').hidden=!card.ok;$('again').hidden=true;$('lit').style.opacity=0;starEl.children[1].style.opacity=0;place()}
 
 function step(dt){
  T+=dt;for(let i=plan.length-1;i>=0;i--)if(plan[i][0]<=T)plan.splice(i,1)[0][1]();
- if(!calm)yaw+=spin*dt;if(!drag)spin=mix(spin,.16,1-exp(-dt*1.1));
  if(phase==='fly'){ft+=dt;if(ft>=FLY)arrive()}
  const seen=song?.seen;while(seen&&seen.length&&ac&&seen[0][0]<=ac.currentTime){const m=seen.shift()[1];beat=1;if(phase==='lit'&&!calm)waves.push({x:starX,y:starY,t:0,p:.55,m})}
  beat*=exp(-dt*3.4);
@@ -287,7 +287,7 @@ function step(dt){
   const q=min(dt,.034);d.vx+=((d.tx-d.x)*52-d.vx*11.5)*q;d.vy+=((d.ty-d.y)*52-d.vy*11.5)*q;d.x+=d.vx*q;d.y+=d.vy*q}}
 
 function scene(){
- n=0;const ca=cos(yaw),sa=sin(yaw),G=phase==='idle'?0:1;
+ n=0;const ca=cos(FACE),sa=sin(FACE),G=phase==='idle'?0:1;
  glow=mix(glow,G,.03);
  /* star: rests on the snow, circles up, sits on top */
  let sx,sy,behind=false,turn=0,size=1;const topY=by-TH*1.02;
@@ -316,11 +316,9 @@ let last=0,lag=.016;
 function frame(t){requestAnimationFrame(frame);const raw=(t-last)/1000||.016,dt=min(.1,raw);last=t;if(raw<.3&&T>2){lag=mix(lag,raw,.03);if(lag>.03&&Q>.6){Q=Q>.9?.75:.6;lag=.016;sizeFx()}}step(dt);scene();if(!lost)painter()}
 
 /* ---------- touch ---------- */
-let drag=null;
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('#bar'))return;drag={x:e.clientX,y:e.clientY,l:e.clientX,far:0,jing:0}});
-addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.l;drag.l=e.clientX;drag.far=max(drag.far,hypot(e.clientX-drag.x,e.clientY-drag.y));
- if(drag.far>9){yaw-=d/TH*2.6;spin=clamp(-d*.22,-5,5);if(phase==='lit'&&ac&&(drag.jing+=abs(d))>46){drag.jing=0;play('sleigh',0,ac.currentTime,.3,.2)}}});
-addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.far>9||e.target.closest?.('#bar'))return;if(phase!=='lit')return;openSound();
+let down=null;
+stage.addEventListener('pointerdown',e=>{down=e.target.closest('#bar')?null:{x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',e=>{const d=down;down=null;if(!d||hypot(e.clientX-d.x,e.clientY-d.y)>9||e.target.closest?.('#bar')||phase!=='lit')return;openSound();
  const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  const b=balls.filter(b=>b.z>-.03).map(b=>[hypot(b.x-x,b.sy-y),b]).sort((p,q)=>p[0]-q[0])[0];
  if(hypot(x-starX,y-starY)<44){waves.push({x:starX,y:starY,t:0,p:2.2});if(ac)[65,69,72,77,81,84,89].forEach((m,i)=>play('harp',fits(m),ac.currentTime+i*.055,.34,i*.1-.3));play('bell',fits(77),ac?ac.currentTime+.38:0,.4);for(let i=0;i<60;i++){const a=random()*TAU,v=50+random()*240;spark(starX,starY,cos(a)*v,sin(a)*v,.7+random(),5+random()*8,PAL[i%4],130)}return}
@@ -328,7 +326,7 @@ addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.far>9||e.target
  if(y>by-H*.02){if(ac)play('sleigh',0,ac.currentTime,.4);for(let i=0;i<26;i++){const a=-random()*Math.PI;spark(x,y,cos(a)*(40+random()*110),sin(a)*(60+random()*160),.5+random()*.5,4+random()*6,IV,420,.6)}return}
  if(b&&b[0]<TH*.13&&abs(x-cx)<cone(clamp((by-y)/TH))*TH)return ring(b[1]);
  firework(x,y)});
-addEventListener('pointercancel',()=>drag=null);
+addEventListener('pointercancel',()=>down=null);
 stage.addEventListener('click',e=>{if(!e.target.closest('#bar'))begin();if(ac&&ac.state!=='running')ac.resume()});
 $('again').addEventListener('click',()=>{reset();begin()});
 $('mute').addEventListener('click',()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);if(ac)openSound.vol.gain.setTargetAtTime(muted?0:VOL,ac.currentTime,.04)});

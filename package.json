@@ -2,7 +2,7 @@
   "name": "virtual-e-cards",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --port 8790 --var OWNER:9976d549a25115dab4e36d0c1fb8f31cb07da87dd83275977360eb7dc09e88de",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

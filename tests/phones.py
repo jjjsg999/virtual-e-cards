@@ -1,9 +1,10 @@
 # Every iPhone screen from iPhone 14 on, with short, long and Chinese names: no words cut off, none touching the star or the buttons.
-# Run `npx wrangler dev --port 8790` first, then `python3 tests/phones.py`.
+# Run `npm run dev` first, then `python3 tests/phones.py`.
 import os
 from urllib.parse import urlencode
 from playwright.sync_api import sync_playwright
 SITE, OUT = os.environ.get('SITE', 'http://127.0.0.1:8790'), os.environ.get('OUT', '/tmp')
+CARD = os.environ.get('CARD', 'christmas')
 PHONES = {'14, 15, 16e': (390, 844), '14 Pro, 15 Pro, 16': (393, 852), '16 Pro, 17, 17 Pro': (402, 874), 'Air': (420, 912), '14 Plus': (428, 926), '15 Plus, 15 Pro Max, 16 Plus': (430, 932), '16 Pro Max, 17 Pro Max': (440, 956)}
 # what is left of the screen: height taken by the app around the page, then the notch and home bar areas that the page must keep clear
 HOW = {'Safari, bars showing': (180, 0, 0), 'inside an app': (116, 0, 0), 'Safari, bars small': (95, 0, 34), 'full screen': (0, 59, 34)}
@@ -22,7 +23,7 @@ LOOK = '''() => { const s = card.state(), out = [], R = id => { const r = docume
     if (r.left < 4 || r.right > s.W - 4 || r.bottom > s.H) out.push(id + ' leaves the screen'); for (const w of ['hint', 'tap', 'sign', 'msg']) if (hit(box[w], q)) out.push(w + ' under the ' + id + ' button') }
   for (const a of ['hello', 'name', 'msg']) for (const b of ['hint']) if (hit(box[a], box[b])) out.push(a + ' under ' + b);
   if (document.fonts.check('900 60px Oleo') !== true) out.push('lettering not loaded');
-  if (getComputedStyle(document.getElementById('make')).display !== 'none') out.push('the maker button shows');
+  if (document.documentElement.outerHTML.includes('create')) out.push('the receiver can see the creation page');
   return { out, TH: Math.round(s.TH), name: getComputedStyle(document.getElementById('name')).fontSize } }'''
 bad = n = 0
 with sync_playwright() as p:
@@ -35,7 +36,7 @@ with sync_playwright() as p:
                 c = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=3, is_mobile=True, has_touch=True); g = c.new_page(); g.on('pageerror', lambda e: print('PAGE ERROR', e))
                 c.new_cdp_session(g).send('Emulation.setSafeAreaInsetsOverride', {'insets': ins})
                 for name, q in CARDS.items():
-                    g.goto('about:blank'); g.goto(SITE + '/?' + urlencode(q)); g.wait_for_timeout(450)
+                    g.goto('about:blank'); g.goto(SITE + '/' + CARD + '/?' + urlencode(q)); g.wait_for_timeout(450)
                     r = g.evaluate(LOOK.replace('SL', str(ins['left'])).replace('SR', str(ins['right'])).replace('ST', str(ins['top'])).replace('SB', str(ins['bottom']))); n += 1
                     if r['out']: bad += 1; print('FAIL', phone, '|', how, '| sideways' if side else '|', name, r)
                 c.close()

@@ -1,0 +1,21 @@
+// The first step: which card?
+import { CARDS, picture, language, pageIn, el } from './cards.js';
+import { enter } from '/door/enter.js';
+
+const $ = id => document.getElementById(id), lang = language();
+const T = {
+  en: { pick: 'Choose a card', soon: 'Coming soon', who: 'Who can make cards', go: 'Choose' },
+  zh: { pick: '揀一張賀卡', soon: '即將推出', who: '邊個可以整卡', go: '揀呢張' },
+}[lang];
+pageIn(lang);
+for (const k of ['pick', 'soon', 'who']) $('t-' + k).textContent = T[k];
+document.title = T.pick;
+$('cards').append(...CARDS.filter(c => c.ready).map(c => el('li', {}, el('a', { href: '/create/names?card=' + c.id }, el('img', { src: picture(c), alt: '' }), el('strong', { textContent: c.name[lang] }), el('span', { textContent: T.go })))));
+const soon = CARDS.filter(c => !c.ready);
+$('soon').append(...soon.map(c => el('li', {}, el('img', { src: picture(c), alt: '' }), c.name[lang])));
+$('soon').parentNode.hidden = !soon.length;
+
+// A private link was opened in a browser that already had a key: the new key takes its place, and leaves the address bar.
+if (location.hash.startsWith('#key.')) { await enter(); history.replaceState(null, '', '/create/'); }
+const me = await fetch('/api/me').then(r => r.ok ? r.json() : null).catch(() => null);
+$('t-who').hidden = me?.who !== 'owner';

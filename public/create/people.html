@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who can make cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05141b">
+<link rel="icon" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/create/page.css">
+<style>
+main{max-width:620px}
+main p{margin:0;max-width:34em}
+#add{grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+#add button{min-height:52px;padding:0 24px;border:0;border-radius:26px;background:var(--red);font-weight:700;cursor:pointer}
+#list{list-style:none;margin:0;padding:0}
+#list li{padding:18px 0;border-top:1.5px solid #2b5861}
+#list strong{display:block;font-size:21px;margin-bottom:10px;overflow-wrap:anywhere}
+#says{color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+  <div><a class="back" id="t-back" href="/create/">Back to the cards</a>
+  <h1 id="t-title">Who can make cards</h1></div>
+  <p id="t-about">Each person gets a private link that opens the creation page on their phone. It stops working when you remove them.</p>
+  <form id="add" autocomplete="off">
+    <div><label for="name" id="t-name">Add a person</label><input id="name" maxlength="40" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>
+    <button id="t-add">Add</button>
+  </form>
+  <p id="says" role="status"></p>
+  <ul id="list"></ul>
+</main>
+<link rel="stylesheet" href="/fonts/serif-hk.css">
+<script type="module" src="/create/people.js"></script>
+</body>
+</html>

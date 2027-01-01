@@ -11,20 +11,21 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="新年驚喜 · A New Year surprise for you">
 <meta property="og:description" content="掂一掂粒星，記得開聲！ Tap the star, sound on.">
-<meta property="og:image" content="https://virtual-e-cards.jjjsg999.workers.dev/share.jpg">
+<meta property="og:image" content="https://virtual-e-cards.jjjsg999.workers.dev/christmas/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" href="fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="words.js">
+<link rel="icon" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/christmas/words.js">
+<link rel="modulepreload" href="/shared/link.js">
 <style>
-@font-face{font-family:Oleo;font-weight:900;font-display:swap;src:url(fonts/oleo-script.woff2) format("woff2")}
-@font-face{font-family:Oleo;font-weight:900;font-display:swap;src:url(fonts/oleo-script-ext.woff2) format("woff2");unicode-range:U+127-129,U+132-135,U+137-138,U+13F-144,U+154,U+156-159,U+237,U+2C7}
-@font-face{font-family:Alegreya;font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2")}
-@font-face{font-family:Alegreya;font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2")}
+@font-face{font-family:Oleo;font-weight:900;font-display:swap;src:url(/fonts/oleo-script.woff2) format("woff2")}
+@font-face{font-family:Oleo;font-weight:900;font-display:swap;src:url(/fonts/oleo-script-ext.woff2) format("woff2");unicode-range:U+127-129,U+132-135,U+137-138,U+13F-144,U+154,U+156-159,U+237,U+2C7}
+@font-face{font-family:Alegreya;font-weight:400;font-display:swap;src:url(/fonts/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:Alegreya;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-700.woff2) format("woff2")}
 :root{--night:#05141b;--ivory:#fff3dd;--red:#c9382a;
 --body:Alegreya,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;
 --show:Oleo,"Serif HK","Songti TC","PingFang HK",serif;
@@ -69,7 +70,6 @@ font-size:19px;font-weight:700;text-shadow:0 1px 10px #05141b,0 0 3px #05141b}
 #bar>*{pointer-events:auto}
 #bar button{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff3dd66;background:#082530d9;padding:0;display:grid;place-items:center}
 #bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#make{min-height:48px;border-radius:24px;padding:0 20px;display:grid;place-items:center;background:var(--red);color:inherit;font-weight:700;text-decoration:none}
 #mute[aria-pressed=true] .on,#mute[aria-pressed=false] .no{display:none}
 #hint{position:absolute;z-index:4;margin:0;text-align:center;font-weight:700;padding:0 16px;pointer-events:none;color:#08242d;text-shadow:0 0 10px #fff6e6,0 0 4px #fff6e6;text-wrap:balance;transition:opacity 1s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -93,11 +93,10 @@ font-size:19px;font-weight:700;text-shadow:0 1px 10px #05141b,0 0 3px #05141b}
   <p id="hint" class="off"></p>
   <nav id="bar">
     <button id="mute" type="button" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
-    <a id="make" href="create" hidden>Make one with names</a>
     <button id="again" type="button" aria-label="Play again" hidden><svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4"/></svg></button>
   </nav>
 </main>
-<link rel="stylesheet" href="fonts/serif-hk.css">
-<script type="module" src="show.js"></script>
+<link rel="stylesheet" href="/fonts/serif-hk.css">
+<script type="module" src="/christmas/show.js"></script>
 </body>
 </html>
