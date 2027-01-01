@@ -74,9 +74,10 @@ function draw() {
 }
 
 const saved = draft();
-$('to').value = saved.to || ''; $('from').value = (!profile || saved.profile === profile) && saved.from || profile; // their profile name, unless they have changed it here $('msg').value = (saved.msgs ? saved.msgs[card.id] : saved.msg) || '';
+$('to').value = saved.to || ''; $('from').value = (!profile || saved.profile === profile) && saved.from || profile; // their profile name, unless they have changed it here
+$('msg').value = (saved.msgs ? saved.msgs[card.id] : saved.msg) || '';
 $(language() === 'zh' ? 'lang-zh' : 'lang-en').checked = true;
-$('look').style.backgroundImage = `url(${picture(card)})`;
+$('look').classList.toggle('bright', !!card.bright); $('look').style.backgroundImage = `url(${picture(card)})`;
 document.querySelector('form').addEventListener('input', draw);
 document.querySelector('form').addEventListener('submit', e => e.preventDefault());
 $('clear').addEventListener('click', () => { $('to').value = $('msg').value = ''; $('from').value = profile; draw(); $('to').focus(); });

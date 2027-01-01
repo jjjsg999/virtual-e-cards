@@ -22,9 +22,9 @@ with sync_playwright() as p:
     ok('another website cannot use the key', g.request.post(SITE + '/api/people', data={'do': 'add', 'name': 'x'}, headers={'Origin': 'https://example.com'}).status == 403)
 
     # first the card, then the names
-    ok('one card is ready, three are to come', g.locator('#cards a').count() == 1 and g.locator('#soon li').count() == 3 and not g.locator('#soon a').count())
+    ok('two cards are ready, two are to come', g.locator('#cards a').count() == 2 and g.locator('#soon li').count() == 2 and not g.locator('#soon a').count())
     g.goto(SITE + '/create/names?card=birthday'); g.wait_for_url(SITE + '/create/'); ok('a card that is not ready cannot be opened', True)
-    g.tap('#cards a'); g.wait_for_selector('#to'); g.wait_for_timeout(300); ok('choosing a card opens the names page', g.inner_text('h1') == 'Make a Christmas card')
+    g.tap('#cards a[href$=christmas]'); g.wait_for_selector('#to'); g.wait_for_timeout(300); ok('choosing a card opens the names page', g.inner_text('h1') == 'Make a Christmas card')
     links = lambda: g.eval_on_selector_all('#links input', 'x => x.map(i => i.value)')
     ok('the sender is filled in from the profile', g.input_value('#from') == 'Mia <i>' and g.inner_text('#p-sign') == 'From Mia <i>'); g.fill('#from', 'Mia & co'); g.reload(); g.wait_for_timeout(400); ok('a changed sender stays changed', g.input_value('#from') == 'Mia & co'); g.tap('#clear'); ok('clearing brings the profile name back', g.input_value('#from') == 'Mia <i>')
     o.fill('#list li:last-child input', 'Mia'); o.press('#list li:last-child input', 'Enter'); o.wait_for_timeout(400); ok('the owner corrects a name', o.inner_text('#says') == 'Saved' and 'Mia, here' in unquote(o.get_attribute('#list li:last-child a', 'href'))); g.reload(); g.wait_for_timeout(400); ok('and the same link now fills in the new name', g.input_value('#from') == 'Mia')
@@ -36,14 +36,28 @@ with sync_playwright() as p:
     g.tap('#links button:text-is("複製連結") >> nth=1'); g.wait_for_timeout(150); ok('copy', g.evaluate('navigator.clipboard.readText()') == u[1]); fits(g, 'the names page')
     ok('no zoom when a field is tapped', g.evaluate("[...document.querySelectorAll('input:not([type=radio]),textarea')].every(e => parseFloat(getComputedStyle(e).fontSize) >= 16)")); g.screenshot(path=OUT + '/names.png', full_page=True)
     g.tap('label:has(#lang-en)'); wa = unquote(g.get_attribute('#links a >> nth=0', 'href')); ok('and in English', wa == 'https://wa.me/?text=阿傑 has sent you a New Year card.\n' + links()[0]); g.tap('label:has(#lang-zh)')
-    g.reload(); g.wait_for_timeout(400); ok('the draft is still there', links() == u); g.tap('#t-back'); g.wait_for_selector('#cards a'); ok('back to the cards', g.url == SITE + '/create/' and g.inner_text('h1') == '製作一張賀卡')
+    g.reload(); g.wait_for_timeout(400); ok('the draft is still there', links() == u); g.fill('#msg', '食得好'); g.reload(); g.wait_for_timeout(400); ok('with the message too', g.input_value('#msg') == '食得好'); g.fill('#msg', ''); g.tap('#t-back'); g.wait_for_selector('#cards a'); ok('back to the cards', g.url == SITE + '/create/' and g.inner_text('h1') == '製作一張賀卡')
+
+    # the Chinese New Year card
+    g.tap('#cards a[href$=chinese-new-year]'); g.wait_for_selector('#links a'); g.wait_for_timeout(400); ok('the Chinese New Year card has its own page, with the same names and no message from the other card', g.inner_text('h1') == '製作農曆新年賀卡' and g.input_value('#from') == '阿傑' and g.input_value('#msg') == ''); v = links(); g.screenshot(path=OUT + '/names-cny.png', full_page=True); fits(g, 'its names page')
+    ok('its links and message', all(x.startswith(SITE + '/chinese-new-year/#for-') for x in v) and unquote(g.get_attribute('#links a >> nth=0', 'href')) == 'https://wa.me/?text=阿傑送份農曆新年賀卡畀你。\n' + v[0])
+    q = phone(); q.goto(v[1]); q.wait_for_timeout(600); ok('anybody can open it, both names show', (q.inner_text('#intro').replace('\u200b', ''), q.text_content('#name'), q.text_content('#sign')) == ('Uncle Ken <b>，阿傑送份農曆新年賀卡畀你', 'Uncle Ken <b>', '阿傑 敬賀'))
+    st = lambda: q.evaluate('card.state()'); q.touchscreen.tap(*st()['sheep'][2][:2]); q.wait_for_timeout(300); ok('a tap wakes the sheep, with sound', st()['phase'] == 'rise' and st()['sound'] == 'running' and st()['sheep'][2][3])
+    for _ in range(80):
+        if st()['phase'] == 'lit' and q.is_visible('#again'): break
+        q.wait_for_timeout(250)
+    ok('the sun comes up and all three are awake', st()['day'] == 1 and all(s[3] for s in st()['sheep']))
+    words = []; [(q.touchscreen.tap(*st()['lanterns'][i % 2][:2]), q.wait_for_timeout(120), words.append(st()['lanterns'][i % 2][3])) for i in range(8)]; ok('the lanterns show eight different blessings', len(set(words)) == 8)
+    f = st()['flowers'][3]; q.touchscreen.tap(*f[:2]); q.wait_for_timeout(120); ok('a flower bursts into petals', st()['flowers'][3][2] == 0 and st()['petals'] > 8); q.wait_for_timeout(4500); ok('and grows again', st()['flowers'][3][2] == 1)
+    q.touchscreen.tap(*st()['sheep'][0][:2]); q.wait_for_timeout(200); ok('a sheep jumps', st()['sheep'][0][2] > 14); q.touchscreen.tap(40, st()['low'] - 40); q.wait_for_timeout(900); ok('a firework goes up', st()['sparks'] > 30)
+    q.tap('#mute'); ok('the sound can be turned off', q.get_attribute('#mute', 'aria-pressed') == 'true'); q.tap('#again'); q.wait_for_timeout(300); ok('and the card played again', st()['phase'] == 'rise' and st()['told'] == 0)
 
     # the receiver
     q = phone(); q.goto(u[1]); q.wait_for_timeout(500); reads = lambda: (q.inner_text('#intro').replace('\u200b', ''), q.text_content('#name'), q.text_content('#sign')); first = ('Uncle Ken <b>，阿傑送份新年賀卡畀你', 'Uncle Ken <b>', '阿傑 敬賀'); ok('the link opens that card for anybody', reads() == first)
-    ok('the receiver has no way to the creation page', '/create' not in q.content() and not q.locator('a, input, textarea').count() and '/create' not in q.request.get(SITE + '/christmas/show.js').text())
+    ok('the receiver has no way to the creation page', '/create' not in q.content() and not q.locator('a, input, textarea').count() and not any('/create' in q.request.get(SITE + f).text() for f in ('/christmas/show.js', '/chinese-new-year/', '/chinese-new-year/show.js')))
     q.goto('about:blank'); q.goto(u[1].replace('/christmas/', '/')); q.wait_for_timeout(500); ok('a link from before the cards had names still opens', reads() == first); q.goto('about:blank'); q.goto(SITE + '/#for-9ZNWqe0DMNDdfYwVwI'); q.wait_for_timeout(500); ok('also one really made on the first day', reads() == ('嫲嫲, Leo sent you a New Year card', '嫲嫲', 'From Leo'))
-    for f in ('/christmas/', '/christmas/words.js', '/create/names.js'): s = o.request.get(SITE + f).text(); ok('no scam words in ' + f, not any(w in '\n'.join(l for l in s.split('\n') if not l.startswith('//')) for w in ('驚喜', 'surprise', 'Surprise')))
-    for broken in ('/', '/christmas/', '/?to=Mia', '/christmas/#for-zzzz'): q.goto('about:blank'); q.goto(SITE + broken); q.wait_for_timeout(300); q.mouse.click(195, 500); ok('no card without both names: ' + broken, q.is_hidden('#tap') and 'missing a name' in q.inner_text('#intro') and q.evaluate('card.state().phase') == 'idle')
+    for f in ('/christmas/', '/christmas/words.js', '/chinese-new-year/', '/chinese-new-year/words.js', '/create/names.js'): s = o.request.get(SITE + f).text(); ok('no scam words in ' + f, not any(w in '\n'.join(l for l in s.split('\n') if not l.startswith('//')) for w in ('驚喜', 'surprise', 'Surprise')))
+    for broken in ('/', '/christmas/', '/?to=Mia', '/christmas/#for-zzzz', '/chinese-new-year/', '/chinese-new-year/#for-zzzz'): q.goto('about:blank'); q.goto(SITE + broken); q.wait_for_timeout(300); q.mouse.click(195, 500); ok('no card without both names: ' + broken, q.is_hidden('#tap') and 'missing a name' in q.inner_text('#intro') and q.evaluate('card.state().phase') == 'idle')
 
     # the owner takes the link back
     n = o.locator('#list li').count(); o.tap('#list li:last-child button:text-is("Remove")'); ok('one tap does not remove', o.locator('#list li').count() == n); o.tap('#list li:last-child button:text-is("Tap again to remove")'); o.wait_for_timeout(400); ok('the second does', o.locator('#list li').count() == n - 1)

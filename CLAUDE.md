@@ -11,5 +11,5 @@ Read `README.md` first.
 - Every card shows both names, the receiver's and the sender's.
 - The Christmas tree stands still; the owner asked for that.
 - Sizes of words are measured from the letters on the page and fitted again when the lettering arrives or the screen changes (`place()` in `show.js`). Never size words from a guess: on iPhones the lettering can arrive after the first tap.
-- Sound may only start from a click (iPhone rule).
-- Run both tests in `tests/` before pushing.
+- Sound may only start from a click (iPhone rule). The owner had the sound turned down by 30%: keep every card about as loud as the Christmas card (-20.6 dB on average).
+- Run both tests in `tests/` before pushing, `tests/phones.py` once for each card (`CARD=<id>`).
