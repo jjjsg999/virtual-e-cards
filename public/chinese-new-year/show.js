@@ -264,7 +264,7 @@ let wait; const refit = () => { clearTimeout(wait); wait = setTimeout(place, 60)
 new ResizeObserver(() => { if (stage.clientWidth !== W || stage.clientHeight !== H) refit(); }).observe(stage);
 const lettering = new ResizeObserver(() => { for (const el of [nameEl, helloEl]) for (const s of el.children) if (s.offsetWidth > room + 1) return refit(); if (words.offsetTop + words.offsetHeight > low + 1) refit(); }); for (const el of [words, nameEl, helloEl]) lettering.observe(el);
 document.fonts.addEventListener?.('loadingdone', refit);
-const loadLetters = () => Promise.all([document.fonts.load('60px Brush', '三羊開泰'), document.fonts.load('900 60px Oleo', card.to + card.from + L.hello), document.fonts.load('900 60px "Serif HK"', card.to + card.from)]).then(refit, () => {});
+const loadLetters = () => Promise.all([document.fonts.load('60px Brush', '三羊啓泰'), document.fonts.load('900 60px Oleo', card.to + card.from + L.hello), document.fonts.load('900 60px "Serif HK"', card.to + card.from)]).then(refit, () => {});
 reset(); loadLetters(); addEventListener('load', () => { loadLetters(); refit(); }); requestAnimationFrame(frame);
 /* for the tests */
 window.card = { state: () => ({ phase, T, W, H, wide, low, day, sparks: sparks.length, petals: petals.length, sheep: sheep.map(s => [round(s.x), round(s.foot - 78 * s.k), round(s.now), s.awake]), lanterns: lanterns.map(l => [round(l.x), round(l.y), l.lit, l.word.textContent, round(46 * l.now)]), flowers: flowers.map(f => [round(f.x), round(f.y), f.size]), sun: [round(sun.x), round(sun.now), round(sun.r)], told, game: game?.say || '', progress: game ? game.progress() : 0, played, sound: M.state(), time: M.now() }) };

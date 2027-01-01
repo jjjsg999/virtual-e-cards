@@ -3,7 +3,7 @@
 @font-face{font-family:Oleo;font-weight:900;font-display:swap;src:url(/fonts/oleo-script-ext.woff2) format("woff2");unicode-range:U+127-129,U+132-135,U+137-138,U+13F-144,U+154,U+156-159,U+237,U+2C7}
 @font-face{font-family:Alegreya;font-weight:400;font-display:swap;src:url(/fonts/alegreya-sans-400.woff2) format("woff2")}
 @font-face{font-family:Alegreya;font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-700.woff2) format("woff2")}
-@font-face{font-family:Brush;font-display:swap;src:url(/fonts/card-brush.woff2) format("woff2")}
+@font-face{font-family:Brush;font-display:swap;src:url(/fonts/card-brush-2.woff2) format("woff2")}
 :root{--cream:#fff1df;--wine:#6b1322;--red:#b81620;
 --body:Alegreya,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;
 --show:Oleo,"Serif HK","Songti TC","PingFang HK",serif;

@@ -2,7 +2,7 @@
 
 Interactive greeting cards with one link per person.
 - Christmas: tap the star, it flies around the tree, lights it and writes the receiver's name in sparks, with music and baubles that chime.
-- Chinese New Year, 三羊開泰, as two cards. Three sheep sleep at dusk. Tap to wake them, play a game of about five seconds, and the sun rises on the greeting. Then the sheep jump and baa, the lanterns show blessings, the flowers burst into petals and the sky has fireworks.
+- Chinese New Year, 三羊啓泰, as two cards. Three sheep sleep at dusk. Tap to wake them, play a game of about five seconds, and the sun rises on the greeting. Then the sheep jump and baa, the lanterns show blessings, the flowers burst into petals and the sky has fireworks.
   - 年獸, `/chinese-new-year/`: the Nian bites the cloud with the receiver's name. Three taps on the sheep and he lets go. He gets a 年糕 and stays as a guest.
   - 剪羊毛, `/chinese-new-year-wool/`: the wool comes off under a finger and becomes the cloud with the name. The shorn sheep gets a red jumper.
 
@@ -48,7 +48,7 @@ Cards sent on 1 January 2027, before there were two, open the 年獸 card.
 Push to `main`. Cloudflare publishes it by itself. `wrangler.jsonc` must carry the project's name in Cloudflare.
 
 ## Music and fonts
-The Christmas card's music is the traditional "Auld Lang Syne", arranged for it and played live by the page. The Chinese New Year card's is the traditional Cantonese piece 旱天雷; its melody is written out in `public/chinese-new-year/music.js`, with an accompaniment made for the card. The fonts are free to use; their licences are in `public/fonts/`. `card-brush.woff2` holds only the characters that the Chinese New Year card uses for its title and blessings: a new blessing needs its characters added from Yuji Boku.
+The Christmas card's music is the traditional "Auld Lang Syne", arranged for it and played live by the page. The Chinese New Year card's is the traditional Cantonese piece 旱天雷; its melody is written out in `public/chinese-new-year/music.js`, with an accompaniment made for the card. The fonts are free to use; their licences are in `public/fonts/`. `card-brush-2.woff2` holds only the characters that the Chinese New Year card uses for its title and blessings: a new blessing needs its characters added from Yuji Boku. Phones keep fonts for a long time, so a changed font file needs a new name.
 
 ## Test
 `npm ci`, `npm run dev` (with a test key for the owner), then `python3 tests/create.py` (access, choosing, names, links, old links) and `python3 tests/phones.py` (every iPhone screen from iPhone 14 on; `CARD=chinese-new-year` and `CARD=chinese-new-year-wool` for those cards) and `python3 tests/sheep.py` (the two games).

@@ -20,7 +20,7 @@ export const TXT = {
     tap: '撳醒隻羊',
     nian: ['年獸咬住咗你個名！', '撳發光嘅羊，趕走佢'],
     wool: ['用手指', '掃走隻羊啲羊毛'],
-    hello: '三羊開泰',
+    hello: '三羊啓泰', // 啓, not 啟: the brush font (card-brush-2.woff2) has only this form, and the owner accepted it
     msg: '祝你羊年喜氣洋洋，身體健康，事事順利。',
     sign: from => `${from} 敬賀`,
     hint: '撳吓啲羊、燈籠、花，再撳吓個天',

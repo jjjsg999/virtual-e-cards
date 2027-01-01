@@ -26,7 +26,7 @@ LOOK = '''() => { const s = card.state(), out = [], R = id => { const r = docume
   for (const id of ['mute', 'again']) { const e = document.getElementById(id), was = e.hidden; e.hidden = false; const r = e.getBoundingClientRect(), q = { l: r.left, r: r.right, t: r.top, b: r.bottom }; e.hidden = was;
     if (r.left < 4 || r.right > s.W - 4 || r.bottom > s.H) out.push(id + ' leaves the screen'); for (const w of ['hint', 'tap', 'sign', 'msg']) if (hit(box[w], q)) out.push(w + ' under the ' + id + ' button') }
   for (const a of ['hello', 'name', 'msg']) for (const b of ['hint']) if (hit(box[a], box[b])) out.push(a + ' under ' + b);
-  if (!document.fonts.check('900 60px Oleo') || s.low && !document.fonts.check('60px Brush', '三羊開泰')) out.push('lettering not loaded');
+  if (!document.fonts.check('900 60px Oleo') || s.low && !document.fonts.check('60px Brush', '三羊啓泰')) out.push('lettering not loaded');
   if (document.documentElement.outerHTML.includes('create')) out.push('the receiver can see the creation page');
   return { out, TH: Math.round(s.TH), name: getComputedStyle(document.getElementById('name')).fontSize } }'''
 bad = n = 0
