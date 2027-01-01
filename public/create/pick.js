@@ -15,7 +15,7 @@ const soon = CARDS.filter(c => !c.ready);
 $('soon').append(...soon.map(c => el('li', {}, el('img', { src: picture(c), alt: '' }), c.name[lang])));
 $('soon').parentNode.hidden = !soon.length;
 
-// A private link was opened in a browser that already had a key: the new key takes its place, and leaves the address bar.
-if (location.hash.startsWith('#key.')) { await enter(); history.replaceState(null, '', '/create/'); }
+// A private link, or a pass from the games library, was opened in a browser that already had a key: the new one takes its place, and leaves the address bar.
+if (/^#(key|pass)\./.test(location.hash)) { await enter(); history.replaceState(null, '', '/create/'); }
 const me = await fetch('/api/me').then(r => r.ok ? r.json() : null).catch(() => null);
 $('t-who').hidden = me?.who !== 'owner';

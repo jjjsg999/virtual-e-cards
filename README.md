@@ -22,6 +22,10 @@ Links without a card's name, `/#for-...`, were made before there was more than o
 ## Who can make cards
 Each person has a private link, `/create#key.<key>`. Opening it once lets that browser in for 400 days. Removing the person shuts it at once; the cards they have sent keep working. Anybody else sees "This page is private", with a sample card to play. The games library (repository `j-games-library`) shows everybody a card that leads here. The check is made by the server (`src/worker.js`) for the page and for every file of it.
 
+**From the games library** (repository `j-games-library`) nobody needs their private link. The owner gives a person in a group there a name for their cards; `welcome` in `src/worker.js` ties that person to the one with the same name on the list here, or adds them. A tap on E-cards in the library then asks for a pass and opens `/create/#pass.<pass>`. A pass works once, for five minutes. It travels with the tap, so it also works where a browser has never seen the private link, such as a Home Screen icon on an iPhone. Whoever has the group's link can choose any name that has one. Removing the person here ends it; so does emptying the name in the library. The library sends a fingerprint of the person, never the group's key. `Library` in `src/worker.js` must be published before a library that uses it.
+
+If the owner's own browser opens a pass, it becomes that person but keeps the owner's list.
+
 The owner's key is not in this repository, only its SHA-256, as `OWNER` in `wrangler.jsonc`. For a new key, make 26 random characters (a-z, 0-9) and put their SHA-256 there; the old link stops working.
 
 What is stored: the names, keys and extra sentences on the owner's list, and the owner's own name, in Cloudflare. The names on cards are not stored and never reach the server: they are in the link itself, after the `#`. Anybody who has a card's link can read the names in it.
