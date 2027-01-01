@@ -6,7 +6,7 @@ const card = CARDS.find(c => c.ready && c.id === new URLSearchParams(location.se
 if (!card) { location.replace('/create/'); await new Promise(() => {}); } // not a card that is ready
 // the card's own words, and the name of the person who is making it
 const [{ TXT }, me] = await Promise.all([import(`/${card.id}/words.js`), fetch('/api/me').then(r => r.ok ? r.json() : null).catch(() => null)]);
-const profile = me?.name || '';
+const profile = me?.name || '', extra = me?.extra || ''; // extra: this person's own sentence in the WhatsApp message, set by the owner
 
 const $ = id => document.getElementById(id);
 const T = {
@@ -16,7 +16,7 @@ const T = {
     exTo: 'Grandma\nUncle Ken\nThe Lee family', exFrom: 'Your name', someone: 'Their name', me: 'your name',
     need: { both: 'Put in who it is for and who it is from. The links appear here.', to: 'Put in who it is for. The links appear here.', from: 'Put in who it is from. The links appear here.' },
     pair: (to, from) => `For ${to}, from ${from}`, copy: 'Copy link', copied: 'Copied', share: 'Share', see: 'Open the card', link: 'Link for',
-    send: (from, occasion, url) => `${from} has sent you a ${occasion} card.\n${url}`,
+    send: (from, occasion, url) => `${from} has sent you a ${occasion} card.${extra && ' ' + extra}\n${url}`,
   },
   zh: {
     title: name => `製作${name}賀卡`, back: '揀過另一張賀卡', lang: '賀卡語言', to: '送畀邊個？', each: '每行寫一個名，每人有自己嘅賀卡同連結。',
@@ -24,7 +24,7 @@ const T = {
     exTo: '嫲嫲\n阿Ken叔叔\n李家各位', exFrom: '你個名', someone: '佢個名', me: '你個名',
     need: { both: '填好送畀邊個同邊個送，連結就會喺度出現。', to: '填好送畀邊個，連結就會喺度出現。', from: '填好邊個送，連結就會喺度出現。' },
     pair: (to, from) => `送畀 ${to}，${from} 送`, copy: '複製連結', copied: '已複製', share: '分享', see: '打開賀卡', link: '連結：',
-    send: (from, occasion, url) => `${from}送份${occasion}賀卡畀你。\n${url}`,
+    send: (from, occasion, url) => `${from}送份${occasion}賀卡畀你。${extra}\n${url}`,
   },
 };
 const MOST = 60;

@@ -11,7 +11,7 @@ Live: https://virtual-e-cards.jjjsg999.workers.dev
 |---|---|---|
 | `/christmas/#for-...`, `/chinese-new-year/#for-...` | receivers, anybody with the link | One card, read-only. It has no way to the creation page. |
 | `/create/` | people with a private link | Step 1: choose a card. Step 2, `/create/names?card=...`: names, message, language, then WhatsApp, Share or Copy for each person. |
-| `/create/people` | the owner | Add a person, send them their private link, correct a name, remove them. The name on this list is filled in as the sender, and can be changed on each card. |
+| `/create/people` | the owner | Add a person, send them their private link, correct a name, remove them. The name on this list is filled in as the sender, and can be changed on each card. Each person can have an extra sentence of their own, which goes into their WhatsApp messages before the link. |
 
 A card always shows both names. Without a receiver and a sender it does not start, and the page asks for the full link.
 
@@ -22,7 +22,7 @@ Each person has a private link, `/create#key.<key>`. Opening it once lets that b
 
 The owner's key is not in this repository, only its SHA-256, as `OWNER` in `wrangler.jsonc`. For a new key, make 26 random characters (a-z, 0-9) and put their SHA-256 there; the old link stops working.
 
-What is stored: the names and keys on the owner's list, and the owner's own name, in Cloudflare. The names on cards are not stored and never reach the server: they are in the link itself, after the `#`. Anybody who has a card's link can read the names in it.
+What is stored: the names, keys and extra sentences on the owner's list, and the owner's own name, in Cloudflare. The names on cards are not stored and never reach the server: they are in the link itself, after the `#`. Anybody who has a card's link can read the names in it.
 
 ## Add a card
 Each card is a folder of its own, so a new one cannot break a card that has been sent. The next ones planned are in `public/create/cards.js` and already stand under "Coming soon".

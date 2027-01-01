@@ -38,6 +38,14 @@ with sync_playwright() as p:
     g.tap('label:has(#lang-en)'); wa = unquote(g.get_attribute('#links a >> nth=0', 'href')); ok('and in English', wa == 'https://wa.me/?text=阿傑 has sent you a New Year card.\n' + links()[0]); g.tap('label:has(#lang-zh)')
     g.reload(); g.wait_for_timeout(400); ok('the draft is still there', links() == u); g.fill('#msg', '食得好'); g.reload(); g.wait_for_timeout(400); ok('with the message too', g.input_value('#msg') == '食得好'); g.fill('#msg', ''); g.tap('#t-back'); g.wait_for_selector('#cards a'); ok('back to the cards', g.url == SITE + '/create/' and g.inner_text('h1') == '製作一張賀卡')
 
+    # a sentence of their own, set by the owner
+    o.goto(SITE + '/create/people'); o.wait_for_selector('#list li'); more = '#list li:last-child .extra'; ok('a new person has no extra sentence', o.input_value(more) == ''); o.fill(more, '  Made by\n my robot!  '); o.press(more, 'Enter'); o.wait_for_timeout(400); ok('the owner gives them one', o.inner_text('#says') == 'Saved'); o.screenshot(path=OUT + '/people.png', full_page=True); fits(o, 'the people page with it')
+    wrote = lambda: unquote(g.get_attribute('#links a >> nth=0', 'href')).split('text=')[1].split('\nhttp')[0]
+    g.goto(SITE + '/create/names?card=christmas'); g.wait_for_selector('#links a'); ok('it stands before the link in Cantonese', wrote() == '阿傑送份新年賀卡畀你。Made by my robot!'); g.tap('label:has(#lang-en)'); ok('and in English', wrote() == '阿傑 has sent you a New Year card. Made by my robot!'); g.tap('label:has(#lang-zh)')
+    ok('the person cannot change it, nor see the list', g.request.post(SITE + '/api/people', data={'do': 'extra', 'id': 1, 'extra': 'x'}, headers={'Origin': SITE}).status == 403)
+    o.goto(SITE + '/create/names?card=christmas'); o.fill('#to', 'Ken'); o.wait_for_selector('#links a'); ok("the owner's own message stays plain", unquote(o.get_attribute('#links a >> nth=0', 'href')).split('\n')[0].endswith('card.')); o.tap('#clear'); o.goto(SITE + '/create/people'); o.wait_for_selector('#list li')
+    o.fill(more, ''); o.press(more, 'Enter'); o.wait_for_timeout(400); g.reload(); g.wait_for_selector('#links a'); ok('emptied, it is gone', wrote() == '阿傑送份新年賀卡畀你。'); g.goto(SITE + '/create/'); g.wait_for_selector('#cards a')
+
     # the Chinese New Year card
     g.tap('#cards a[href$=chinese-new-year]'); g.wait_for_selector('#links a'); g.wait_for_timeout(400); ok('the Chinese New Year card has its own page, with the same names and no message from the other card', g.inner_text('h1') == '製作農曆新年賀卡' and g.input_value('#from') == '阿傑' and g.input_value('#msg') == ''); v = links(); g.screenshot(path=OUT + '/names-cny.png', full_page=True); fits(g, 'its names page')
     ok('its links and message', all(x.startswith(SITE + '/chinese-new-year/#for-') for x in v) and unquote(g.get_attribute('#links a >> nth=0', 'href')) == 'https://wa.me/?text=阿傑送份農曆新年賀卡畀你。\n' + v[0])
