@@ -1,5 +1,5 @@
 # Every iPhone screen from iPhone 14 on, with short, long and Chinese names: no words cut off, none touching the pictures or the buttons.
-# Run `npm run dev` first, then `python3 tests/phones.py`. CARD=chinese-new-year checks that card, without it the Christmas card.
+# Run `npm run dev` first, then `python3 tests/phones.py`. CARD=chinese-new-year checks that card, without it the Christmas card. The birthday cards are also played to the end in tests/birthday.py.
 import os
 from urllib.parse import urlencode
 from playwright.sync_api import sync_playwright
@@ -11,7 +11,10 @@ HOW = {'Safari, bars showing': (180, 0, 0), 'inside an app': (116, 0, 0), 'Safar
 LONG = 'Wishing you a year of good health, long walks, good soup and many more family dinners around the same table together.'
 CARDS = {'short': dict(to='Mia', **{'from': 'Leo'}, lang='en'), 'long': dict(to='Grandma, Grandpa & Uncle Maximilian', **{'from': 'Alexandra, Ben & the children'}, msg=LONG, lang='en'),
          'wide word': dict(to='Wilhelmina-Montgomery', **{'from': 'WWWWWWWWWW'}, lang='en'), 'zh': dict(to='嫲嫲', **{'from': '阿傑'}, lang='zh'), 'zh long': dict(to='陳家各位叔伯兄弟姊妹同埋細路仔', **{'from': '阿傑同芳姨一家大細'}, msg='祝大家新一年身體健康，工作順利，學業進步，出入平安，日日都食得好瞓得好笑口常開，得閒記得返嚟飲茶食飯傾吓偈。', lang='zh')}
-LOOK = '''() => { const s = card.state(), out = [], R = id => { const r = document.createRange(); r.selectNodeContents(document.getElementById(id)); return [...r.getClientRects()].filter(q => q.width) };
+LOOK = '''() => { const s = card.state(); if (s.kind === 'birthday') { const out = [], box = {}; for (const id of ['intro', 'cue', 'msg', 'sign', 'hint', 'tap']) { if (s.own.split(' ').includes(id)) continue; /* the tram has not brought it yet */ const r = document.createRange(), e = document.getElementById(id); r.selectNodeContents(e); const q = id === 'tap' ? [e.getBoundingClientRect()] : [...r.getClientRects()].filter(c => c.width > 1); if (!q.length) { out.push(id + ' is empty'); continue }
+    const b = box[id] = { l: Math.min(...q.map(c => c.left)), r: Math.max(...q.map(c => c.right)), t: Math.min(...q.map(c => c.top)), b: Math.max(...q.map(c => c.bottom)) }; if (b.l < 4 + SL || b.r > s.W - 4 - SR || b.t < ST - 8 || b.b > s.H - SB + 8) out.push(id + ' leaves the screen ' + JSON.stringify(b)) }
+    if (document.fonts.status !== 'loaded') out.push('lettering not loaded'); if (document.documentElement.outerHTML.includes('create')) out.push('the receiver can see the creation page'); return { out, TH: 0, name: getComputedStyle(document.getElementById('name')).fontSize } }
+  const out = [], R = id => { const r = document.createRange(); r.selectNodeContents(document.getElementById(id)); return [...r.getClientRects()].filter(q => q.width) };
   const k = Math.min(1.35, Math.max(.72, s.TH / 420)), starTop = s.by - s.TH * 1.02 - 34 * k, box = {};
   for (const id of ['intro', 'hello', 'year', 'name', 'msg', 'sign', 'hint', 'tap']) { const e = document.getElementById(id); if (!e) { if (id !== 'year') out.push('no ' + id); continue } const q = id === 'tap' && !e.textContent ? [e.getBoundingClientRect()] : R(id); if (!q.length) { out.push(id + ' is empty'); continue }
     box[id] = { l: Math.min(...q.map(r => r.left)), r: Math.max(...q.map(r => r.right)), t: Math.min(...q.map(r => r.top)), b: Math.max(...q.map(r => r.bottom)) };

@@ -5,6 +5,11 @@ Interactive greeting cards with one link per person.
 - Chinese New Year, 三羊啓泰, as two cards. Three sheep sleep at dusk. Tap to wake them, play a game of about five seconds, and the sun rises on the greeting. Then the sheep jump and baa, the lanterns show blessings, the flowers burst into petals and the sky has fireworks.
   - 年獸, `/chinese-new-year/`: the Nian bites the cloud with the receiver's name. Three taps on the sheep and he lets go. He gets a 年糕 and stays as a guest.
   - 剪羊毛, `/chinese-new-year-wool/`: the wool comes off under a finger and becomes the cloud with the name. The shorn sheep gets a red jumper.
+- Birthday, as four cards. One touch sets everything off, and afterwards everything on the screen can be touched.
+  - 靈猴獻桃, `/birthday-monkeys/`: the peach drops into the monkeys' cloth, they toss it up, and it opens with the name on it.
+  - 生日蛋糕, `/birthday-cake/`: every touch lights a candle, and each candle sings the next part of the birthday song. Then the room goes dim and the name is piped on the cake.
+  - 霓虹燈, `/birthday-neon/`: one switch lights an old Hong Kong street, sign by sign. A tram brings the sender's name.
+  - 食糊, `/birthday-mahjong/`: turn over one tile, and the winning hand spells 生日快樂 and the name.
 
 Live: https://virtual-e-cards.jjjsg999.workers.dev
 
@@ -48,11 +53,18 @@ The games are for people in their 60s and 70s who have never played one: one thi
 
 Cards sent on 1 January 2027, before there were two, open the 年獸 card.
 
+## The four birthday cards
+They share `public/birthday/`: `engine.js` (names, letters that fit, the first tap, the wait, sparks, the order of events), `music.js`, `card.css` and `words.js`. Each card is a scene of its own in `public/birthday-<name>/`: `scene.js` (where things stand, what the tap sets off, what a touch does), `look.css`, `words.js`, its drawings and its pictures. A change in the shared folder changes all four, also those already sent.
+
+- If nobody touches the card for 30 seconds (`WAIT` in `engine.js`) it goes on by itself. A phone allows no sound before the first tap, so it then plays without music, and the hint says how to get it.
+- The candles stay lit, and no card shows an age: the owner chose both.
+- On the mahjong card a name gets one tile for each letter while that stays easy to read, otherwise one long tile (`deal` in its `scene.js`).
+
 ## Publish
 Push to `main`. Cloudflare publishes it by itself. `wrangler.jsonc` must carry the project's name in Cloudflare.
 
 ## Music and fonts
-The Christmas card's music is the traditional "Auld Lang Syne", arranged for it and played live by the page. The Chinese New Year card's is the traditional Cantonese piece 旱天雷; its melody is written out in `public/chinese-new-year/music.js`, with an accompaniment made for the card. The fonts are free to use; their licences are in `public/fonts/`. `card-brush-2.woff2` holds only the characters that the Chinese New Year card uses for its title and blessings: a new blessing needs its characters added from Yuji Boku. Phones keep fonts for a long time, so a changed font file needs a new name.
+The Christmas card's music is the traditional "Auld Lang Syne", arranged for it and played live by the page. The Chinese New Year card's is the traditional Cantonese piece 旱天雷; its melody is written out in `public/chinese-new-year/music.js`, with an accompaniment made for the card. The birthday cards play the traditional birthday song (1893, in the public domain) in four arrangements written for them, with a tune of their own in between: Chinese strings and flute, a music box, 1980s pop, and a street band with a whistling sparrow. The fonts are free to use; their licences are in `public/fonts/`. `birthday-brush.woff2` holds only 福壽安康食糊！. `card-brush-2.woff2` holds only the characters that the Chinese New Year card uses for its title and blessings: a new blessing needs its characters added from Yuji Boku. Phones keep fonts for a long time, so a changed font file needs a new name.
 
 ## Test
-`npm ci`, `npm run dev` (with a test key for the owner), then `python3 tests/create.py` (access, choosing, names, links, old links) and `python3 tests/phones.py` (every iPhone screen from iPhone 14 on; `CARD=chinese-new-year` and `CARD=chinese-new-year-wool` for those cards) and `python3 tests/sheep.py` (the two games).
+`npm ci`, `npm run dev` (with a test key for the owner), then `python3 tests/create.py` (access, choosing, names, links, old links) and `python3 tests/phones.py` (every iPhone screen from iPhone 14 on; `CARD=chinese-new-year` and `CARD=chinese-new-year-wool` for those cards), `python3 tests/sheep.py` (the two games) and `python3 tests/birthday.py` (the four birthday cards, played to the end on every screen; about 15 minutes, `CARD=birthday-cake` for one of them).

@@ -1,0 +1,38 @@
+/* 霓虹燈: an old Hong Kong street at dusk, and the same street with every sign lit */
+:root{--ink:#fff6e6;--soft:#fff3dc;--sign:#fff6e0;--ring:#fff3dc;--dark:#1b0d33;--button:#1b0d33e6;--title:var(--round);--titleweight:500;--k:1;--off:#8d7f9c}
+html{background:#1b0d33}
+#intro{text-shadow:0 1px 10px #4b3a72,.012em 0,-.012em 0}
+#msg{text-shadow:0 1px 8px #160a2e,0 0 3px #160a2e}
+#hint{text-shadow:0 1px 5px #100820}
+#back .dusk{background:linear-gradient(#4b3a72,#a25b86 50%,#f0a07e)}
+#back .night{background:linear-gradient(#160a2e,#3a1450 60%,#5d1d55)}
+.street,.street img{width:100%!important}
+#back .road{position:absolute;left:0;right:0;bottom:0;top:var(--road);overflow:hidden}
+.dusk .road{background:linear-gradient(#8f7a9a 10px,#5b4468 10px,#3d2d52)}.night .road{background:linear-gradient(#2a1a44 10px,#1d1030 10px,#100820)}
+.rail{position:absolute;left:0;right:0;height:3px;background:#8a7a98}.night .rail{background:#6b5585}
+.pool{position:absolute;top:30%;height:90%;border-radius:50%;filter:blur(14px)}
+.sign-board{z-index:3;border-radius:calc(20px*var(--k));background:#54406b;transition:background 1.2s}
+.lights .sign-board{background:#1b0d33}
+.sign-board i{position:absolute;border:calc(3.6px*var(--k)) solid var(--off)}
+.sign-board i.on{border-color:var(--hot);box-shadow:0 0 calc(4px*var(--k)) var(--c),0 0 calc(15px*var(--k)) var(--c),inset 0 0 calc(4px*var(--k)) var(--c),inset 0 0 calc(15px*var(--k)) var(--c)}
+.f1{inset:calc(8px*var(--k));border-radius:calc(14px*var(--k));--c:#19d3a2;--hot:#d5fff2}
+.f2{inset:calc(19px*var(--k));border-radius:calc(9px*var(--k));border-width:calc(2.6px*var(--k))!important;--c:#ffb21f;--hot:#fff0c4}
+.sign-board .dots{position:absolute;left:14%;right:14%;top:calc(31px*var(--k));display:flex;justify-content:space-between}
+.dots b{width:calc(13px*var(--k));height:calc(13px*var(--k));border-radius:50%;border:calc(3px*var(--k)) solid var(--off)}
+.dots b.on{border-color:#fff;background:var(--c);box-shadow:0 0 calc(4px*var(--k)) var(--c),0 0 calc(12px*var(--k)) var(--c);--c:#36b7ff}.dots b.on:nth-child(even){--c:#ff2f6d}
+.sign-board .script{position:absolute;left:0;right:0;top:calc(20px*var(--k));margin:0;text-align:center;font:900 calc(29px*var(--k))/1.3 var(--show);color:var(--off);white-space:nowrap}
+.sign-board u{position:absolute;left:12%;right:12%;bottom:calc(28px*var(--k));height:calc(3.4px*var(--k));border-radius:3px;background:var(--off)}
+.sign-board u.on{background:#ffd3e0;box-shadow:0 0 calc(4px*var(--k)) #ff2f6d,0 0 calc(13px*var(--k)) #ff2f6d}
+#stage:not(.en) .script,.en .dots{display:none}
+#hello{z-index:4;border-radius:calc(12px*var(--k));background:#54406b;transition:background 1.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(13px*var(--k))}
+.lights #hello{background:#1b0d33}
+#hello i{position:absolute;inset:calc(6px*var(--k));border-radius:calc(9px*var(--k));border:calc(3.4px*var(--k)) solid var(--off);--c:#ff2f6d;--hot:#ffd3e0}
+#hello i.on{border-color:var(--hot);box-shadow:0 0 calc(4px*var(--k)) var(--c),0 0 calc(15px*var(--k)) var(--c),inset 0 0 calc(4px*var(--k)) var(--c),inset 0 0 calc(15px*var(--k)) var(--c)}
+#hello span{margin:0;font:500 calc(60px*var(--k))/1.05 var(--round);color:var(--off)}
+#hello span.on,.script.on{color:#ffe3ec;text-shadow:0 0 .03em #ff2f6d,0 0 .08em #ff2f6d,0 0 .2em #ff2f6d,0 0 .36em #ff2f6d}
+#name{z-index:5;color:var(--off)}#name.off{opacity:1}
+#name.on{color:#fff3cf;text-shadow:0 0 .03em #ff8a1f,0 0 .08em #ff8a1f,0 0 .2em #ff8a1f,0 0 .36em #ff8a1f}
+.on.flick{animation:flick .55s linear}
+@keyframes flick{0%,14%,30%,46%{opacity:.25}7%,22%,38%,54%,100%{opacity:1}}
+.neon-cake{z-index:3}.neon-cake.flick{animation:flick .55s linear}
+.switch{z-index:5}.tram{z-index:6}.cat{z-index:7}#sign{z-index:8;transition:opacity .9s}

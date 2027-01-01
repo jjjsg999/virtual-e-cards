@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A birthday card for you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Switch on the lights, sound on.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4b3a72">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="生日賀卡 · A birthday card for you">
+<meta property="og:description" content="撳掣着燈，記得開聲！ Switch on the lights, sound on.">
+<meta property="og:image" content="https://virtual-e-cards.jjjsg999.workers.dev/birthday-neon/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/birthday-neon/cat.svg">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/alegreya-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/birthday-neon/street-dusk.svg" as="image">
+<link rel="preload" href="/birthday-neon/street-night.svg" as="image">
+<link rel="preload" href="/birthday-neon/tram.svg" as="image">
+<link rel="preload" href="/birthday-neon/switch-off.svg" as="image">
+<link rel="preload" href="/birthday-neon/switch-on.svg" as="image">
+<link rel="preload" href="/birthday-neon/cat.svg" as="image">
+<link rel="preload" href="/birthday-neon/cat-happy.svg" as="image">
+<link rel="preload" href="/birthday-neon/cake-off.svg" as="image">
+<link rel="preload" href="/birthday-neon/cake-on.svg" as="image">
+<link rel="modulepreload" href="/birthday/engine.js">
+<link rel="modulepreload" href="/birthday/music.js">
+<link rel="modulepreload" href="/birthday-neon/words.js">
+<link rel="modulepreload" href="/shared/link.js">
+<link rel="stylesheet" href="/birthday/card.css">
+<link rel="stylesheet" href="/birthday-neon/look.css">
+</head>
+<body>
+<main id="stage">
+  <div id="safe"></div>
+  <div id="back" aria-hidden="true"></div>
+  <div id="things" aria-hidden="true"></div>
+  <canvas id="fx"></canvas>
+  <p id="intro" class="word"></p>
+  <p id="cue" class="word"></p>
+  <section id="words" aria-live="polite">
+    <p id="hello" class="word off"></p>
+    <h1 id="name" class="word off"></h1>
+    <p id="msg" class="word off"></p>
+    <p id="sign" class="word off"></p>
+  </section>
+  <button id="tap" type="button" hidden></button>
+  <p id="say" class="word off" role="status"></p>
+  <p id="hint" class="word off"></p>
+  <nav id="bar">
+    <button id="mute" type="button" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="again" type="button" aria-label="Play again" hidden><svg viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4"/></svg></button>
+  </nav>
+</main>
+<link rel="stylesheet" href="/fonts/round-hk.css">
+<script type="module" src="/birthday-neon/scene.js"></script>
+</body>
+</html>

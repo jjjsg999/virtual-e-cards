@@ -41,3 +41,4 @@ h2{font-size:clamp(25px,6.6vw,32px)}
 .acts>*{min-height:48px;border-radius:24px;border:1.5px solid var(--edge);background:#123f4b;color:inherit;font-weight:700;font-size:17px;display:grid;place-items:center;text-align:center;text-decoration:none;padding:4px 10px;cursor:pointer}
 .acts>:last-child:nth-child(odd){grid-column:1/-1}
 .acts .main{background:var(--red);border-color:var(--red)}
+#cards .pale strong{color:#8a1420;text-shadow:0 1px 6px #fff3d2}

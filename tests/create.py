@@ -24,7 +24,7 @@ with sync_playwright() as p:
     ok('another website cannot use the key', g.request.post(SITE + '/api/people', data={'do': 'add', 'name': 'x'}, headers={'Origin': 'https://example.com'}).status == 403)
 
     # first the card, then the names
-    ok('three cards are ready, two are to come', g.locator('#cards a').count() == 3 and g.locator('#soon li').count() == 2 and not g.locator('#soon a').count())
+    ok('seven cards are ready, one is to come', g.locator('#cards a').count() == 7 and g.locator('#soon li').count() == 1 and not g.locator('#soon a').count())
     g.goto(SITE + '/create/names?card=birthday'); g.wait_for_url(SITE + '/create/'); ok('a card that is not ready cannot be opened', True)
     g.tap('#cards a[href$=christmas]'); g.wait_for_selector('#to'); g.wait_for_timeout(300); ok('choosing a card opens the names page', g.inner_text('h1') == 'Make a Christmas card')
     links = lambda: g.eval_on_selector_all('#links input', 'x => x.map(i => i.value)')
@@ -49,6 +49,9 @@ with sync_playwright() as p:
     o.fill(more, ''); o.press(more, 'Enter'); o.wait_for_timeout(400); g.reload(); g.wait_for_selector('#links a'); ok('emptied, it is gone', wrote() == '阿傑送份新年賀卡畀你。'); g.goto(SITE + '/create/'); g.wait_for_selector('#cards a')
 
     # the Chinese New Year card
+    ok('so can the four birthday cards', [x.replace('\n', ' ') for x in g.locator('#cards a[href*=birthday] strong').all_inner_texts()] == ['生日 靈猴獻桃', '生日 生日蛋糕', '生日 霓虹燈', '生日 食糊'])
+    for q in ('monkeys', 'cake', 'neon', 'mahjong'): g.goto(SITE + '/create/names?card=birthday-' + q); g.wait_for_selector('#links a'); g.wait_for_timeout(300); ok('birthday message: ' + q, '送份生日賀卡畀你。' in unquote(g.locator('#links a.main').first.get_attribute('href')) and f'/birthday-{q}/#for-' in g.input_value('#links input >> nth=0')); g.locator('#look').screenshot(path=OUT + f'/look-{q}.png')
+    g.goto(SITE + '/create/'); g.wait_for_selector('#cards a')
     ok('the two Chinese New Year cards can be told apart', [x.replace('\n', ' ') for x in g.locator('#cards a[href*=chinese] strong').all_inner_texts()] == ['農曆新年 年獸', '農曆新年 剪羊毛']); g.tap('#cards a[href$=chinese-new-year]'); g.wait_for_selector('#links a'); g.wait_for_timeout(400); ok('the Chinese New Year card has its own page, with the same names and no message from the other card', g.title() == '製作農曆新年賀卡：年獸' and g.input_value('#from') == '阿傑' and g.input_value('#msg') == ''); v = links(); g.screenshot(path=OUT + '/names-cny.png', full_page=True); fits(g, 'its names page')
     ok('its links and message', all(x.startswith(SITE + '/chinese-new-year/#for-') for x in v) and unquote(g.get_attribute('#links a >> nth=0', 'href')) == 'https://wa.me/?text=阿傑送份農曆新年賀卡畀你。\n' + v[0])
     q = phone(); q.goto(v[1]); q.wait_for_timeout(600); ok('anybody can open it, both names show', (q.inner_text('#intro').replace('\u200b', ''), q.text_content('#name'), q.text_content('#sign')) == ('Uncle Ken <b>，阿傑送份農曆新年賀卡畀你', 'Uncle Ken <b>', '阿傑 敬賀'))

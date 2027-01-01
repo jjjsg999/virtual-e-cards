@@ -1,0 +1,22 @@
+/* 生日蛋糕: a bright Hong Kong cake shop, then the same room by candlelight */
+:root{--ink:#8d1a35;--cue:#b01f3c;--soft:#fff3dc;--sign:#ffe08a;--ring:#e8425a;--hint:#ffe9c4;--dark:#3a0c20;--button:#3a0c20e6;--title:var(--round);--titleweight:500}
+html{background:#8fcdb9}
+/* the lettering is one weight; icing and headings are thickened by their own colour */
+#intro,#sign{text-shadow:.014em 0,-.014em 0,0 .014em,0 -.014em}
+#back .room{background:linear-gradient(#fff1ea,#ffdcd6)}
+#back .evening{background:radial-gradient(circle at var(--cx,50%) var(--cy,44%),#ffc35a99,#ffb04055 30%,#ffb04000 62%),linear-gradient(#4a1029,#8a2338 55%,#b8453c)}
+.wall{position:absolute;inset:0;background:url(wall.svg) 0 20px/calc(88px*var(--s,1)) auto}
+.evening .wall{opacity:.1}
+.table,.table img{width:100%!important}.table img{object-fit:fill}
+.cake{z-index:2}.candle{z-index:3}.top{z-index:4}
+#name{color:#c8152f;text-shadow:.011em 0,-.011em 0,0 .011em,0 -.011em}
+.en #name{text-shadow:.02em 0,-.02em 0,0 .02em,0 -.02em,.014em .014em,-.014em .014em,.014em -.014em,-.014em -.014em}
+.cake img{filter:none;transition:filter 1.5s}.lit :is(.cake,.top) img{filter:sepia(.22) saturate(1.25)}
+#hello{left:0;top:0;width:100%;height:0;z-index:5;transition:opacity .2s}
+#hello .line{position:absolute;left:0;top:0;width:100%;height:200px;overflow:visible}
+#hello .flag{margin:0;width:auto;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,96% 74%,50% 100%,4% 74%);font-family:var(--round);font-weight:500;color:#fffaf0;line-height:1;text-shadow:.02em 0,-.02em 0,0 .02em,0 -.02em;background:linear-gradient(#0003 9%,#0000 9%) var(--c)}
+#hello .flag b{font-weight:500;margin-top:-16%}
+#hello .flag img{position:static;width:56%;height:auto;margin-top:-22%}
+#say{font-family:var(--body);font-weight:700;color:#b01f3c;transition:opacity .35s,color 1s;text-shadow:.014em 0,-.014em 0}
+.next{z-index:5;border-radius:50%;border:3px solid #e8425a}
+#msg{text-shadow:0 1px 6px #4a102999}
